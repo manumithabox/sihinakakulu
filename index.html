@@ -198,7 +198,7 @@ section{padding:30px 0;scroll-margin-top:90px}
 .gitem iframe{width:100%;height:170px;border:0;display:block}
 .gcap{padding:10px 12px;font-size:.86rem;border-top:1px solid var(--border);color:var(--ink)}
 
-/* ============ COMMITTEE (with call buttons) ============ */
+/* ============ COMMITTEE ============ */
 .committee{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
 .person{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;box-shadow:var(--shadow);touch-action:manipulation;transition:transform .35s var(--ease-spring), box-shadow .35s;transform:translateZ(0)}
 .person:hover{transform:translate3d(0,-3px,0)}
@@ -318,7 +318,7 @@ footer small{opacity:.65;display:block;margin-top:8px}
 .ripple{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(0);animation:rippleAnim .65s var(--ease-spring) forwards;pointer-events:none;z-index:100}
 @keyframes rippleAnim{to{transform:translate(-50%,-50%) scale(24);opacity:0}}
 
-/* ============ AI CHATBOT (merged) ============ */
+/* ============ AI CHATBOT ============ */
 .ai-fab {
   position: fixed; left: 18px; bottom: calc(84px + var(--safe-bottom));
   width: 58px; height: 58px; border-radius: 50%; border: 0;
@@ -384,7 +384,6 @@ footer small{opacity:.65;display:block;margin-top:8px}
 }
 .ai-header .ai-close:hover { background: #ffffff3d; }
 .ai-header .ai-close:active { transform: scale(.9); }
-
 .ai-bots {
   display: flex; gap: 6px; padding: 8px 10px;
   border-bottom: 1px solid var(--border);
@@ -410,7 +409,6 @@ footer small{opacity:.65;display:block;margin-top:8px}
   box-shadow: 0 4px 12px #b51d7244;
 }
 .ai-bot-chip.active .nm { color: #fff; }
-
 .ai-messages {
   flex: 1; overflow-y: auto; padding: 14px;
   display: flex; flex-direction: column; gap: 10px;
@@ -496,7 +494,7 @@ footer small{opacity:.65;display:block;margin-top:8px}
 .ai-input-row button:hover { filter: brightness(1.12); }
 .ai-input-row button:active { transform: scale(.9); }
 
-/* ============ APP BANNER (Ad) ============ */
+/* ============ APP BANNER ============ */
 .app-banner{
   position:fixed;left:0;right:0;bottom:0;z-index:99;
   background:linear-gradient(135deg,var(--head1),var(--head2));
@@ -507,8 +505,6 @@ footer small{opacity:.65;display:block;margin-top:8px}
   transition:transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
   will-change:transform;
   display:flex;align-items:center;gap:14px;
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
 }
 .app-banner.show{ transform:translate3d(0, 0, 0); }
 .app-banner.hidden{ display:none !important; }
@@ -517,10 +513,7 @@ footer small{opacity:.65;display:block;margin-top:8px}
   background:#ffffff22;border:1px solid #ffffff33;color:#fff;
   width:30px;height:30px;border-radius:50%;cursor:pointer;
   font-size:.9rem;display:flex;align-items:center;justify-content:center;
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-  transition:transform .2s var(--ease-spring);
 }
-.app-banner-close:active{transform:scale(.88)}
 .app-banner-icon{
   width:56px;height:56px;border-radius:14px;
   background:#fff;display:flex;align-items:center;justify-content:center;
@@ -537,12 +530,21 @@ footer small{opacity:.65;display:block;margin-top:8px}
   padding:10px 16px;border-radius:12px;
   font:inherit;font-weight:800;font-size:.85rem;
   cursor:pointer;white-space:nowrap;flex-shrink:0;
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-  transition:transform .2s var(--ease-spring), filter .2s;
-  box-shadow:0 4px 12px #0003;
 }
-.app-banner-btn:hover{filter:brightness(1.08)}
-.app-banner-btn:active{transform:scale(.92)}
+
+/* ============ THEME CUSTOMIZER ============ */
+.theme-modal{position:fixed;inset:0;z-index:9997;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,5,15,.78);backdrop-filter:blur(8px)}
+.theme-modal.show{display:flex}
+.theme-card{background:var(--card);border-radius:20px;padding:24px;max-width:340px;width:100%;box-shadow:0 30px 80px #0008}
+.theme-card h3{margin:0 0 16px;color:var(--heading);font-size:1.15rem}
+.theme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.theme-row:last-child{border-bottom:0}
+.theme-row label{font-weight:700;font-size:.88rem;color:var(--ink)}
+.theme-row input[type=color]{width:44px;height:32px;border:2px solid var(--border);border-radius:8px;cursor:pointer;padding:0;background:transparent}
+.theme-actions{display:flex;gap:8px;margin-top:16px}
+.theme-actions button{flex:1;padding:10px;border-radius:10px;border:0;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+.theme-reset{background:var(--paper);color:var(--ink);border:1px solid var(--border)}
+.theme-apply{background:var(--accent);color:#fff}
 
 @media(max-width:820px){
   .nav-links{display:none;order:5;width:100%;flex-direction:column;padding-top:8px;margin-left:0}
@@ -583,7 +585,7 @@ footer small{opacity:.65;display:block;margin-top:8px}
   .app-banner{transition-duration:0s}
 }
 @media print{
-  header,footer,#backTop,.lightbox,#toast,.toolbar,.btn,#form,.flags-section,.water-canvas,.app-banner,.ai-fab,.ai-chat{display:none !important}
+  header,footer,#backTop,.lightbox,#toast,.toolbar,.btn,#form,.flags-section,.water-canvas,.app-banner,.ai-fab,.ai-chat,.theme-modal{display:none !important}
   body{background:#fff;color:#000;padding-bottom:0}
   .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
   .stat::before,.stat::after{display:none}
@@ -611,8 +613,8 @@ footer small{opacity:.65;display:block;margin-top:8px}
     <div class="nav-actions">
       <button class="icon-btn" id="notifBtn" type="button" aria-label="Enable notifications" title="Notifications">🔔</button>
       <button class="icon-btn" id="installBtn" type="button" aria-label="Install App" data-i18n-title="install.aria" title="Install as App">📲</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme" title="Theme" onclick="document.getElementById('skThemeModal').classList.add('show')">🎨</button>
       <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme">🌙</button>
       <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -804,6 +806,19 @@ footer small{opacity:.65;display:block;margin-top:8px}
   <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next">›</button>
 </div>
 
+<div class="theme-modal" id="skThemeModal">
+  <div class="theme-card">
+    <h3>🎨 Customize Theme</h3>
+    <div class="theme-row"><label>Accent Color</label><input type="color" id="skC-accent" value="#b51d72"></div>
+    <div class="theme-row"><label>Heading Color</label><input type="color" id="skC-heading" value="#60247e"></div>
+    <div class="theme-row"><label>Background</label><input type="color" id="skC-paper" value="#fffafc"></div>
+    <div class="theme-actions">
+      <button class="theme-reset" id="skCReset">Reset</button>
+      <button class="theme-apply" id="skCApply">Apply</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ============================================================
    ✏️ දත්ත
@@ -812,7 +827,7 @@ const CONTACT = {
   phone: "0782844838",
   whatsapp: "0713343803",
   email: "thenumanumitha@gmail.com",
- youtube: "https://youtube.com/@sihinakakulu?si=_H6fctPsnB_0jc0K",
+  youtube: "https://youtube.com/@sihinakakulu?si=_H6fctPsnB_0jc0K",
   tiktok: "https://www.tiktok.com/@sihinakakulu?_r=1&_t=ZS-9BhTmj516O4",
   address_si: "තිරිවනකැටිය, ශ්‍රී ලංකාව",
   address_en: "Thirivanaketiya, Sri Lanka",
@@ -1654,7 +1669,7 @@ function renderContact(){
     '</div>' +
     '<div class="contact-card reveal">' +
       '<span class="ci">▶️</span><h3>' + escapeHtml(t('contact.youtube')) + '</h3>' +
-      '<a href="' + CONTACT.youtube + '" target="_blank" rel="noopener">@comedy23-j5x</a>' +
+      '<a href="' + CONTACT.youtube + '" target="_blank" rel="noopener">@sihinakakulu</a>' +
       '<div><button class="btn small ghost" type="button" data-copy="' + CONTACT.youtube + '">' + escapeHtml(t('contact.copy')) + '</button></div>' +
     '</div>' +
     '<div class="contact-card reveal">' +
@@ -1831,10 +1846,109 @@ aiBots.addEventListener('click', e => {
 });
 
 /* ============================================================
+   🎨 THEME CUSTOMIZER
+   ============================================================ */
+function applyCustomTheme(vals){
+  ['accent','heading','paper'].forEach(k => {
+    if(vals && vals[k]) document.documentElement.style.setProperty('--' + k, vals[k]);
+  });
+}
+(function loadTheme(){
+  try {
+    const t = JSON.parse(localStorage.getItem('sk-custom-theme') || 'null');
+    if(t) applyCustomTheme(t);
+  } catch(e){}
+})();
+
+$('#skCApply').addEventListener('click', () => {
+  const vals = {
+    accent: $('#skC-accent').value,
+    heading: $('#skC-heading').value,
+    paper: $('#skC-paper').value
+  };
+  applyCustomTheme(vals);
+  try { localStorage.setItem('sk-custom-theme', JSON.stringify(vals)); } catch(e){}
+  $('#skThemeModal').classList.remove('show');
+});
+$('#skCReset').addEventListener('click', () => {
+  document.documentElement.style.removeProperty('--accent');
+  document.documentElement.style.removeProperty('--heading');
+  document.documentElement.style.removeProperty('--paper');
+  try { localStorage.removeItem('sk-custom-theme'); } catch(e){}
+  $('#skThemeModal').classList.remove('show');
+});
+$('#skThemeModal').addEventListener('click', e => {
+  if(e.target.id === 'skThemeModal') $('#skThemeModal').classList.remove('show');
+});
+
+/* ============================================================
+   📲 PWA SETUP (100% FIXED)
+   ============================================================ */
+let deferredPrompt = null;
+const installBtn = $('#installBtn');
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+// 1. Create Manifest dynamically
+const manifest = {
+  name: "සිහින කැකුළු ළමා සමාජය", short_name: "සිහින කැකුළු",
+  start_url: ".", display: "standalone",
+  background_color: "#fffafc", theme_color: "#7b155d",
+  icons: [{ src: "logo.png", sizes: "192x192", type: "image/png" }, { src: "logo.png", sizes: "512x512", type: "image/png" }]
+};
+const manifestURL = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type: 'application/json'}));
+const link = document.createElement('link'); link.rel = 'manifest'; link.href = manifestURL; document.head.appendChild(link);
+
+// 2. Service Worker (Inline for easy setup)
+if ('serviceWorker' in navigator) {
+  const swCode = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open('sk-app').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(res=>{c.put(e.request,res.clone());return res;}))));});`;
+  const swURL = URL.createObjectURL(new Blob([swCode], {type: 'application/javascript'}));
+  navigator.serviceWorker.register(swURL).catch(()=>{});
+}
+
+// 3. Android Prompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  if(installBtn){ installBtn.style.display = 'inline-flex'; installBtn.classList.add('show'); }
+});
+
+// 4. Button Click
+if(installBtn){
+  installBtn.addEventListener('click', async () => {
+    if(navigator.vibrate) navigator.vibrate(10);
+    if (isIOS) { showiOSModal(); } 
+    else if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') { installBtn.style.display = 'none'; toast('✅ Install වෙමින්...'); }
+      deferredPrompt = null;
+    } else { showiOSModal(); } // Fallback for browsers not triggering prompt
+  });
+}
+
+// 5. iOS Instructions
+function showiOSModal() {
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)';
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:20px;padding:24px;max-width:340px;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:10px">📲</div>
+      <h3 style="margin:0 0 10px;color:#60247e;font-size:1.2rem">App එක Install කරගන්න</h3>
+      <p style="font-size:0.9rem;color:#555;margin-bottom:20px;">iPhone එකේ App එකක් විදියට දාගන්න මේ පියවර අනුගමනය කරන්න:</p>
+      <div style="text-align:left;background:#f3eafa;padding:15px;border-radius:12px;font-size:0.85rem;color:#333;margin-bottom:20px">
+        <div style="margin-bottom:10px">1️⃣ පහළින් තියෙන <strong>Share</strong> අයිකන් එක (⬆️) ඔබන්න.</div>
+        <div>2️⃣ එතනින් <strong>"Add to Home Screen"</strong> තෝරන්න.</div>
+      </div>
+      <button id="closeIosModal" style="width:100%;padding:12px;background:#b51d72;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:1rem">හරි, තේරුණා</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  document.getElementById('closeIosModal').onclick = () => modal.remove();
+}
+
+/* ============================================================
    📲 APP BANNER
    ============================================================ */
-const appBanner = $('#appBanner'), appBannerClose = $('#appBannerClose'),
-      appBannerBtn = $('#appBannerBtn');
+const appBanner = $('#appBanner'), appBannerClose = $('#appBannerClose'), appBannerBtn = $('#appBannerBtn');
 
 function updateAppBannerText(){
   if(!appBanner) return;
@@ -1858,7 +1972,6 @@ if(appBannerClose){
 }
 if(appBannerBtn){
   appBannerBtn.addEventListener('click', () => {
-    const installBtn = $('#installBtn');
     if(installBtn) installBtn.click();
     appBanner.classList.remove('show');
     try { localStorage.setItem('sk-banner-dismissed', '1'); } catch(e){}
@@ -1878,19 +1991,14 @@ function initNotifications(){
   notifBtn.classList.add('show');
   function updateNotifBtn(){
     if(Notification.permission === 'granted'){
-      notifBtn.classList.add('granted');
-      notifBtn.classList.remove('denied');
-      notifBtn.textContent = '🔔';
-      notifBtn.title = t('notif.granted');
+      notifBtn.classList.add('granted'); notifBtn.classList.remove('denied');
+      notifBtn.textContent = '🔔'; notifBtn.title = t('notif.granted');
     } else if(Notification.permission === 'denied'){
-      notifBtn.classList.add('denied');
-      notifBtn.classList.remove('granted');
-      notifBtn.textContent = '🔕';
-      notifBtn.title = t('notif.denied');
+      notifBtn.classList.add('denied'); notifBtn.classList.remove('granted');
+      notifBtn.textContent = '🔕'; notifBtn.title = t('notif.denied');
     } else {
       notifBtn.classList.remove('granted', 'denied');
-      notifBtn.textContent = '🔔';
-      notifBtn.title = t('notif.aria');
+      notifBtn.textContent = '🔔'; notifBtn.title = t('notif.aria');
     }
   }
   updateNotifBtn();
@@ -1915,10 +2023,7 @@ async function sendNotification(title, body, iconUrl){
   if(!('Notification' in window) || Notification.permission !== 'granted') return;
   try {
     if(swRegistration && swRegistration.showNotification){
-      await swRegistration.showNotification(title, {
-        body, icon: iconUrl || 'logo.png', badge: iconUrl || 'logo.png',
-        vibrate: [100, 50, 100], tag: 'sk-notif', data: { url: location.href }
-      });
+      await swRegistration.showNotification(title, { body, icon: iconUrl || 'logo.png', badge: iconUrl || 'logo.png', vibrate: [100, 50, 100], tag: 'sk-notif', data: { url: location.href } });
       return;
     }
     new Notification(title, { body, icon: iconUrl || 'logo.png' });
@@ -1926,151 +2031,7 @@ async function sendNotification(title, body, iconUrl){
 }
 
 /* ============================================================
-   📲 PWA SETUP
-   ============================================================ */
-async function loadLogoDataUrl(){
-  try {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = 'logo.png';
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; setTimeout(rej, 2500); });
-    const size = 512;
-    const canvas = document.createElement('canvas');
-    canvas.width = size; canvas.height = size;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
-    const ratio = Math.min(size / img.width, size / img.height);
-    const w = img.width * ratio, h = img.height * ratio;
-    ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-    return canvas.toDataURL('image/png');
-  } catch(e){ return null; }
-}
-
-function getFallbackIconDataUrl(){
-  const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
-    + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-    + '<stop offset="0" stop-color="#b51d72"/><stop offset="1" stop-color="#55247e"/>'
-    + '</linearGradient></defs>'
-    + '<rect width="512" height="512" rx="112" fill="url(#g)"/>'
-    + '<g fill="#ffffff" opacity="0.92">'
-    + '<ellipse cx="256" cy="170" rx="42" ry="78"/>'
-    + '<ellipse cx="256" cy="342" rx="42" ry="78"/>'
-    + '<ellipse cx="170" cy="256" rx="78" ry="42"/>'
-    + '<ellipse cx="342" cy="256" rx="78" ry="42"/>'
-    + '<ellipse cx="196" cy="196" rx="42" ry="78" transform="rotate(45 196 196)"/>'
-    + '<ellipse cx="316" cy="316" rx="42" ry="78" transform="rotate(45 316 316)"/>'
-    + '</g>'
-    + '<circle cx="256" cy="256" r="38" fill="#ffd166"/>'
-    + '<text x="256" y="470" text-anchor="middle" font-family="Noto Sans Sinhala, sans-serif" font-size="56" font-weight="900" fill="#fff">සිහින කැකුළු</text>'
-    + '</svg>';
-  return 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
-}
-
-async function setupPWA(){
-  const installBtn = $('#installBtn');
-  let deferredPrompt = null;
-
-  let iconDataUrl = await loadLogoDataUrl();
-  if(!iconDataUrl) iconDataUrl = getFallbackIconDataUrl();
-
-  const bannerIcon = $('#appBannerIcon');
-  if(bannerIcon && iconDataUrl.startsWith('data:image/png')){
-    bannerIcon.innerHTML = '<img src="' + iconDataUrl + '" alt="Logo">';
-  }
-
-  const manifest = {
-    name: "සිහින කැකුළු ළමා සමාජය",
-    short_name: "සිහින කැකුළු",
-    description: "Sihina Kakulu Children's Society — Thirivanaketiya",
-    start_url: "./", scope: "./", display: "standalone", orientation: "portrait",
-    background_color: "#fffafc", theme_color: "#7b155d", lang: "si",
-    icons: [
-      { src: iconDataUrl, sizes: "192x192", type: iconDataUrl.startsWith('data:image/png') ? 'image/png' : 'image/svg+xml', purpose: "any" },
-      { src: iconDataUrl, sizes: "512x512", type: iconDataUrl.startsWith('data:image/png') ? 'image/png' : 'image/svg+xml', purpose: "any" },
-      { src: iconDataUrl, sizes: "512x512", type: iconDataUrl.startsWith('data:image/png') ? 'image/png' : 'image/svg+xml', purpose: "maskable" }
-    ]
-  };
-  try {
-    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const manifestUrl = URL.createObjectURL(manifestBlob);
-    let link = document.querySelector('link[rel="manifest"]');
-    if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link); }
-    link.href = manifestUrl;
-  } catch(e){}
-
-  try {
-    const appleIcon = document.createElement('link');
-    appleIcon.rel = 'apple-touch-icon'; appleIcon.href = iconDataUrl;
-    document.head.appendChild(appleIcon);
-  } catch(e){}
-
-  if ('serviceWorker' in navigator) {
-    const swCode = `
-      const CACHE = 'sk-v4';
-      self.addEventListener('install', e => {
-        e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']).catch(()=>{})).then(()=>self.skipWaiting()));
-      });
-      self.addEventListener('activate', e => {
-        e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(()=>self.clients.claim()));
-      });
-      self.addEventListener('fetch', e => {
-        if (e.request.method !== 'GET') return;
-        e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-          if (res && res.status === 200 && res.type === 'basic') { const c = res.clone(); caches.open(CACHE).then(cc => cc.put(e.request, c)).catch(()=>{}); }
-          return res;
-        }).catch(() => cached)));
-      });
-      self.addEventListener('notificationclick', e => {
-        e.notification.close();
-        e.waitUntil(clients.matchAll({ type: 'window' }).then(list => {
-          for (const c of list) { if (c.url.includes(location.origin) && 'focus' in c) return c.focus(); }
-          if (clients.openWindow) return clients.openWindow(location.origin);
-        }));
-      });
-    `;
-    try {
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      const swUrl = URL.createObjectURL(swBlob);
-      swRegistration = await navigator.serviceWorker.register(swUrl).catch(() => null);
-    } catch(e){ swRegistration = null; }
-  }
-
-  function showInstallBtn(){
-    installBtn.style.display = 'inline-flex';
-    installBtn.classList.add('show');
-  }
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault(); deferredPrompt = e; showInstallBtn();
-  });
-  showInstallBtn();
-
-  installBtn.addEventListener('click', async () => {
-    if(navigator.vibrate) navigator.vibrate(10);
-    if(deferredPrompt){
-      try {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if(choice.outcome === 'accepted'){ installBtn.style.display = 'none'; toast(LANG === 'si' ? '✅ App install වෙමින්...' : '✅ Installing app...'); }
-        deferredPrompt = null;
-      } catch(e){ showInstallInstructions(); }
-    } else { showInstallInstructions(); }
-  });
-
-  function showInstallInstructions(){
-    if(!aiChat.classList.contains('open')) openAIChat();
-    setTimeout(() => { aiAppend('bot', t('app.install.instructions')); }, 400);
-  }
-
-  window.addEventListener('appinstalled', () => {
-    installBtn.style.display = 'none';
-    deferredPrompt = null;
-    toast(LANG === 'si' ? '✅ App එක install විය!' : '✅ App installed!');
-    if(Notification.permission === 'granted') sendNotification(t('brand'), t('notif.welcome'), 'logo.png');
-  });
-}
-
-/* ============================================================
-   💧 WATER DROPS
+   💧 WATER CANVAS
    ============================================================ */
 (function initWaterCanvas(){
   const canvas = document.getElementById('waterCanvas');
@@ -2081,10 +2042,7 @@ async function setupPWA(){
   let w = 0, h = 0, dpr = 1;
   let drops = [];
   let running = true;
-  const PALETTE = [
-    { h: 320, s: 80, l: 60 }, { h: 285, s: 70, l: 65 },
-    { h: 200, s: 80, l: 60 }, { h: 150, s: 70, l: 55 }, { h: 35, s: 90, l: 65 }
-  ];
+  const PALETTE = [{ h: 320, s: 80, l: 60 }, { h: 285, s: 70, l: 65 }, { h: 200, s: 80, l: 60 }, { h: 150, s: 70, l: 55 }, { h: 35, s: 90, l: 65 }];
   function resize(){
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = hero.getBoundingClientRect();
@@ -2095,12 +2053,7 @@ async function setupPWA(){
   function makeDrop(){
     const c = PALETTE[Math.floor(Math.random() * PALETTE.length)];
     const r = 6 + Math.random() * 18;
-    return {
-      x: Math.random() * w, y: Math.random() * h, r, baseR: r,
-      vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
-      color: c, alpha: 0.18 + Math.random() * 0.35,
-      phase: Math.random() * Math.PI * 2, speed: 0.008 + Math.random() * 0.018
-    };
+    return { x: Math.random() * w, y: Math.random() * h, r, baseR: r, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, color: c, alpha: 0.18 + Math.random() * 0.35, phase: Math.random() * Math.PI * 2, speed: 0.008 + Math.random() * 0.018 };
   }
   function populate(){
     const count = Math.max(15, Math.min(45, Math.floor((w * h) / 18000)));
@@ -2112,10 +2065,8 @@ async function setupPWA(){
     for(let i = 0; i < drops.length; i++){
       const d = drops[i];
       d.x += d.vx; d.y += d.vy; d.phase += d.speed;
-      if(d.x < -d.r) d.x = w + d.r;
-      if(d.x > w + d.r) d.x = -d.r;
-      if(d.y < -d.r) d.y = h + d.r;
-      if(d.y > h + d.r) d.y = -d.r;
+      if(d.x < -d.r) d.x = w + d.r; if(d.x > w + d.r) d.x = -d.r;
+      if(d.y < -d.r) d.y = h + d.r; if(d.y > h + d.r) d.y = -d.r;
       const pulse = 1 + Math.sin(d.phase) * 0.18;
       const rad = d.baseR * pulse;
       const g = ctx.createRadialGradient(d.x - rad * 0.35, d.y - rad * 0.35, rad * 0.08, d.x, d.y, rad);
@@ -2125,8 +2076,7 @@ async function setupPWA(){
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'hsla(' + d.color.h + ',' + d.color.s + '%,' + (d.color.l + 15) + '%,' + (d.alpha * 0.45) + ')';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath(); ctx.arc(d.x, d.y, rad - 0.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(d.x, d.y, rad - 0.5, 0, Math.PI * 2); ctx.stroke();
     }
     requestAnimationFrame(draw);
   }
@@ -2138,10 +2088,7 @@ async function setupPWA(){
   }
   start();
   let timer;
-  window.addEventListener('resize', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { resize(); populate(); }, 200);
-  }, { passive: true });
+  window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { resize(); populate(); }, 200); }, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if(document.hidden){ running = false; }
     else if(!running){ running = true; requestAnimationFrame(draw); }
@@ -2149,7 +2096,7 @@ async function setupPWA(){
 })();
 
 /* ============================================================
-   ✨ TOUCH — ripple
+   ✨ TOUCH EFFECT
    ============================================================ */
 document.addEventListener('pointerdown', e => {
   const target = e.target.closest('.btn, .chip, .icon-btn, .nav-links a, .lb-btn, #backTop, .ai-fab, .ai-quick button, .ai-input-row button, .ai-close, .ai-bot-chip, .app-banner-btn');
@@ -2169,18 +2116,11 @@ document.addEventListener('touchstart', e => {
   if(card && navigator.vibrate){ try { navigator.vibrate(6); } catch(err){} }
 }, { passive: true });
 
-/* ---------- Init ---------- */
+/* ---------- INIT ---------- */
 (async function(){
-  let savedTheme = null, savedLang = null;
-  try{
-    savedTheme = localStorage.getItem('sk-theme');
-    savedLang = localStorage.getItem('sk-lang');
-  }catch(e){}
-  if(!savedTheme){
-    savedTheme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  }
+  let savedTheme = localStorage.getItem('sk-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   applyTheme(savedTheme);
-  applyLang(savedLang || 'si');
+  applyLang(localStorage.getItem('sk-lang') || 'si');
   watchReveal(document);
 
   currentBot = BOTS[0];
@@ -2188,7 +2128,11 @@ document.addEventListener('touchstart', e => {
   updateBotHeader();
   renderAIQuick();
 
-  await setupPWA();
+  // Register SW for notifications (PWA SW is registered above)
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.ready.then(reg => { swRegistration = reg; }).catch(()=>{});
+  }
+
   initNotifications();
   showAppBanner();
 })();
