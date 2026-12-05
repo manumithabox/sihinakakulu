@@ -1,0 +1,54 @@
+{
+  "name": "සිහින කැකුළු ළමා සමාජය",
+  "short_name": "සිහින කැකුළු",
+  "description": "සිහින කැකුළු ළමා සමාජය — තිරිවනකැටිය. වාර්තා, ඡායාරූප, වීඩියෝ සහ ප්‍රශ්නාවලිය.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "id": "/sihina-kakulu/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "theme_color": "#7b155d",
+  "background_color": "#fffafc",
+  "lang": "si",
+  "dir": "ltr",
+  "categories": ["education", "social", "kids"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "මාසික වාර්තා",
+      "short_name": "වාර්තා",
+      "description": "වාර්තා බලන්න",
+      "url": "./#reports",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "ගැලරිය",
+      "short_name": "ගැලරිය",
+      "description": "ඡායාරූප හා වීඩියෝ",
+      "url": "./#gallery",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "සම්බන්ධ වන්න",
+      "short_name": "සම්බන්ධතා",
+      "description": "අප හා සම්බන්ධ වන්න",
+      "url": "./#contact",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "photo1.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Home"
+    }
+  ]
+}
