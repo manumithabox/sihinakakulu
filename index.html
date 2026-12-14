@@ -491,6 +491,47 @@ footer small{opacity:.65;display:block;margin-top:8px}
 .song-audio .audio-err{color:#a01010;font-weight:700;margin-top:8px;font-size:.85rem;display:none}
 .song-audio.error .audio-err{display:block}
 @media(prefers-color-scheme:dark){.song-audio{background:rgba(20,35,48,.78)}}
+/* === DOWNLOAD APP BUTTON === */
+#downloadAppBtn,
+#installBtn.dl-btn{
+  display:inline-flex !important;
+  background:linear-gradient(135deg,#ffb86b,#ff6bb5) !important;
+  border:1px solid #ffffff55 !important;
+  color:#fff !important;
+  font-weight:900 !important;
+  animation:dlPulse 2.2s ease-in-out infinite;
+  box-shadow:0 0 0 0 #ffb86b88;
+}
+@keyframes dlPulse{
+  0%,100%{box-shadow:0 0 0 0 #ffb86b88; transform:translateY(0)}
+  50%    {box-shadow:0 0 0 10px #ffb86b00; transform:translateY(-1px)}
+}
+#downloadAppBtn:active{transform:scale(.9)}
+
+/* Install instructions modal */
+.dl-modal{
+  position:fixed;inset:0;background:rgba(10,5,15,.82);backdrop-filter:blur(6px);
+  z-index:9998;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.dl-modal.show{display:flex}
+.dl-card{
+  background:var(--card);color:var(--ink);border-radius:20px;max-width:420px;width:100%;
+  padding:24px 22px;box-shadow:0 30px 80px #0008;border:1px solid var(--border);
+  animation:smoothScaleIn .35s var(--ease-spring) both;
+}
+.dl-card h3{margin:0 0 8px;color:var(--heading);font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.dl-card .dl-close{
+  float:right;background:var(--paper);border:1px solid var(--border);color:var(--ink);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;margin:-8px -8px 0 0;
+}
+.dl-steps{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.dl-steps li{
+  background:var(--paper);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;font-size:.9rem;line-height:1.5;
+}
+.dl-steps li strong{color:var(--accent);display:block;margin-bottom:2px;font-size:.82rem;letter-spacing:.02em}
+.dl-note{font-size:.82rem;color:var(--muted);margin:10px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -964,6 +1005,103 @@ const MONTHS = {
   si: ['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්'],
   en: ['January','February','March','April','May','June','July','August','September','October','November','December']
 };
+
+/* ============================================================
+   📲 DOWNLOAD / INSTALL APP LOGIC
+   ============================================================ */
+let deferredInstallPrompt = null;
+
+// Chrome / Edge / Android — install prompt available
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  // header install button + banner + new download button all visible
+  document.getElementById('installBtn')?.classList.add('show');
+  const dl = document.getElementById('downloadAppBtn');
+  if (dl) dl.classList.add('show');
+  document.getElementById('appBanner')?.classList.add('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  document.getElementById('appBanner')?.classList.remove('show');
+  document.getElementById('appBanner')?.classList.add('hidden');
+  try { showToast('✅ App installed! 🎉'); } catch(e){}
+});
+
+// Main download / install click handler
+function triggerInstall(){
+  if (deferredInstallPrompt) {
+    // Native prompt available → use it
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') {
+        try { showToast('🌸 Installing…'); } catch(e){}
+      }
+      deferredInstallPrompt = null;
+    });
+  } else {
+    // Fallback → show manual instructions
+    showDownloadInstructions();
+  }
+}
+
+// Attach to both buttons
+['downloadAppBtn','installBtn'].forEach(id => {
+  document.getElementById(id)?.addEventListener('click', triggerInstall);
+});
+
+// Banner Install button too
+document.getElementById('appBannerBtn')?.addEventListener('click', triggerInstall);
+
+// ---- Manual install instructions modal ----
+function showDownloadInstructions(){
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
+  const isAndroid = /Android/i.test(ua);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+  const isFirefox = /Firefox|FxiOS/i.test(ua);
+
+  let steps = '';
+
+  if (isIOS) {
+    steps = `
+      <li><strong>iPhone / iPad — Safari</strong>
+      Share (⬆️) බොත්තම ඔබන්න → <b>“Add to Home Screen”</b> තෝරන්න → <b>Add</b> ඔබන්න.</li>`;
+  } else if (isAndroid) {
+    steps = `
+      <li><strong>Android — Chrome</strong>
+      Menu (⋮) → <b>“Install app”</b> හෝ <b>“Add to Home Screen”</b> තෝරන්න.</li>`;
+  } else if (isFirefox) {
+    steps = `
+      <li><strong>Firefox</strong>
+      Menu (☰) → <b>“Install”</b> / <b>“Add to Home Screen”</b> තෝරන්න.</li>`;
+  } else {
+    // Desktop Chrome / Edge / Safari
+    steps = `
+      <li><strong>Chrome / Edge (ලැප්ටොප්)</strong>
+      Address bar එකේ දකුණු පැත්තේ <b>install icon (⊕ / ⬇️)</b> ඔබන්න.<br>
+      හෝ Menu (⋮) → <b>“Install Sihina Kakulu”</b>.</li>
+      <li><strong>Safari (Mac)</strong>
+      Menu <b>File → Add to Dock</b> තෝරන්න.</li>`;
+  }
+
+  const html = `
+    <div class="dl-modal show" id="dlModal">
+      <div class="dl-card">
+        <button class="dl-close" id="dlClose" type="button" aria-label="Close">✕</button>
+        <h3>📲 App ලෙස Install කරගන්න</h3>
+        <p style="margin:0;font-size:.88rem;color:var(--muted)">Home screen එකට එකතු කරගෙන ඉක්මනින් open කරන්න:</p>
+        <ul class="dl-steps">${steps}</ul>
+        <p class="dl-note">💡 Install කරගත්තට පස්සේ offline වුනත් open වෙනවා (PWA).</p>
+      </div>
+    </div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+  const modal = document.getElementById('dlModal');
+  const close = () => modal.remove();
+  modal.querySelector('#dlClose').addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+}
 
 /* ============================================================
    🗣️ SINGLISH + TYPO ENGINE
