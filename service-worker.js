@@ -1,82 +1,59 @@
-/* ============================================================
-   🛠️ SERVICE WORKER — Sihina Kakulu PWA
-   Offline caching + faster loading
-   ============================================================ */
+/* සිහින කැකුළු — Service Worker (offline + install support) */
+const VERSION = 'sk-v4';
+const CORE = ['./', './index.html', './manifest.json', './logo.png', './lk.png'];
 
-const CACHE_VERSION = 'sihina-kakulu-v1';
-const CACHE_URLS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './logo.png',
-  './lk.png',
-  './Western_Province_Flag_(SRI_LANKA).png'
-];
-
-/* ---------- Install: cache core files ---------- */
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => {
-      return Promise.allSettled(
-        CACHE_URLS.map((url) =>
-          cache.add(url).catch(() => { /* ignore missing files */ })
-        )
-      );
-    }).then(() => self.skipWaiting())
+    caches.open(VERSION).then((cache) =>
+      Promise.all(CORE.map((u) => cache.add(u).catch(() => null)))
+    ).then(() => self.skipWaiting())
   );
 });
 
-/* ---------- Activate: clean old caches ---------- */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k !== CACHE_VERSION)
-          .map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-/* ---------- Fetch: cache-first for static, network-first for rest ---------- */
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;            // YouTube, Google Form etc. — skip
+  if (req.headers.has('range')) return;                       // audio / video seeking
+  if (/\.(mp3|mp4|webm|m4a)$/i.test(decodeURIComponent(url.pathname))) return; // big media — skip
 
-  // Only handle same-origin requests
-  if (url.origin !== self.location.origin) return;
-
-  // Cache-first for static assets
-  const staticExt = /\.(?:png|jpg|jpeg|gif|svg|webp|css|js|woff2?|ttf|mp3|mp4|json)$/i;
-  if (staticExt.test(url.pathname) || url.pathname === '/' || url.pathname.endsWith('/index.html')) {
+  // Pages: network first, fall back to cache (offline)
+  if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
-          }
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put('./index.html', copy));
           return res;
-        }).catch(() => cached);
-      })
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
 
-  // Network-first for HTML / API
+  // Everything else: stale-while-revalidate
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req))
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
 });

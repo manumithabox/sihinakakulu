@@ -1,38 +1,41 @@
 {
   "name": "සිහින කැකුළු ළමා සමාජය",
   "short_name": "සිහින කැකුළු",
-  "description": "ළමා සමාජයේ වාර්තා, ඡායාරූප, වීඩියෝ සහ තොරතුරු",
+  "description": "සිහින කැකුළු ළමා සමාජය — තිරිවනකැටිය. වාර්තා, ඡායාරූප, වීඩියෝ සහ ප්‍රශ්නාවලිය.",
+  "lang": "si",
+  "dir": "ltr",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "fullscreen"],
-  "orientation": "portrait-primary",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
   "background_color": "#fffafc",
   "theme_color": "#7b155d",
-  "lang": "si",
-  "dir": "ltr",
-  "categories": ["education", "social"],
+  "categories": [
+    "education",
+    "kids",
+    "social"
+  ],
   "icons": [
     {
-      "src": "./logo.png",
+      "src": "logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo.png",
+      "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./logo.png",
+      "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -41,21 +44,36 @@
   "shortcuts": [
     {
       "name": "වාර්තා",
-      "short_name": "Reports",
+      "short_name": "වාර්තා",
       "url": "./index.html#reports",
-      "description": "මාසික වාර්තා බලන්න"
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "ඡායාරූප ගැලරිය",
-      "short_name": "Gallery",
+      "name": "ගැලරිය",
+      "short_name": "ගැලරිය",
       "url": "./index.html#gallery",
-      "description": "ඡායාරූප සහ වීඩියෝ බලන්න"
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "උපන්දින",
-      "short_name": "Birthdays",
+      "short_name": "උපන්දින",
       "url": "./index.html#birthdays",
-      "description": "ඉදිරි උපන්දින බලන්න"
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
