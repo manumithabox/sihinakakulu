@@ -2585,5 +2585,219 @@ document.addEventListener('DOMContentLoaded', () => {
   start();
 })();
 </script>
+<script>
+/* ============================================================
+   📲 PWA INSTALL HANDLER — App එකක් ලෙස install
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- Service Worker register ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js')
+        .then(function (reg) {
+          console.log('✅ Service Worker registered:', reg.scope);
+        })
+        .catch(function (err) {
+          console.warn('⚠️ Service Worker failed:', err);
+        });
+    });
+  }
+
+  /* ---------- Install prompt ---------- */
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  const appBanner = document.getElementById('appBanner');
+  const appBannerBtn = document.getElementById('appBannerBtn');
+  const appBannerClose = document.getElementById('appBannerClose');
+
+  /* Catch the install event */
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    if (installBtn) {
+      installBtn.style.display = 'inline-flex';
+      installBtn.classList.add('show');
+    }
+
+    /* Show banner after 4 seconds */
+    if (appBanner && !sessionStorage.getItem('appBannerClosed')) {
+      setTimeout(function () {
+        appBanner.classList.add('show');
+      }, 4000);
+    }
+  });
+
+  /* Install triggered */
+  function triggerInstall() {
+    if (!deferredPrompt) {
+      /* iOS / unsupported — show instructions */
+      showInstallInstructions();
+      return;
+    }
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function (choice) {
+      if (choice.outcome === 'accepted') {
+        console.log('✅ App installed');
+        if (appBanner) appBanner.classList.remove('show');
+      } else {
+        console.log('❌ Install dismissed');
+      }
+      deferredPrompt = null;
+    });
+  }
+
+  /* iOS / fallback instructions */
+  function showInstallInstructions() {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const msg = isIOS
+      ? '📲 iPhone එකේ install කරන්න:\n\n1. Safari එකේ Share (⬆️) button ඔබන්න\n2. "Add to Home Screen" තෝරන්න\n3. "Add" ඔබන්න\n\nඑතකොට home screen එකේ App එකක් ලෙස පෙනේවි!'
+      : '📲 App එකක් ලෙස install කරන්න:\n\n• Chrome/Edge: ⋮ menu → "Install app" හෝ "Add to Home Screen"\n• Firefox: ☰ menu → "Install"\n\niOS: Safari → Share (⬆️) → "Add to Home Screen"';
+    alert(msg);
+  }
+
+  /* Button click */
+  if (installBtn) {
+    installBtn.addEventListener('click', triggerInstall);
+  }
+  if (appBannerBtn) {
+    appBannerBtn.addEventListener('click', triggerInstall);
+  }
+
+  /* Banner close */
+  if (appBannerClose) {
+    appBannerClose.addEventListener('click', function () {
+      appBanner.classList.remove('show');
+      sessionStorage.setItem('appBannerClosed', '1');
+    });
+  }
+
+  /* If already installed, hide install button */
+  window.addEventListener('appinstalled', function () {
+    console.log('🎉 App installed successfully');
+    if (installBtn) installBtn.style.display = 'none';
+    if (appBanner) appBanner.classList.remove('show');
+    deferredPrompt = null;
+  });
+
+  /* Standalone mode (already installed) — hide buttons */
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+
+  if (isStandalone) {
+    if (installBtn) installBtn.style.display = 'none';
+    if (appBanner) appBanner.classList.remove('show');
+  }
+})();
+</script>
+<script>
+/* ============================================================
+   📲 PWA INSTALL HANDLER — App එකක් ලෙස install
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- Service Worker register ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js')
+        .then(function (reg) {
+          console.log('✅ Service Worker registered:', reg.scope);
+        })
+        .catch(function (err) {
+          console.warn('⚠️ Service Worker failed:', err);
+        });
+    });
+  }
+
+  /* ---------- Install prompt ---------- */
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  const appBanner = document.getElementById('appBanner');
+  const appBannerBtn = document.getElementById('appBannerBtn');
+  const appBannerClose = document.getElementById('appBannerClose');
+
+  /* Catch the install event */
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    if (installBtn) {
+      installBtn.style.display = 'inline-flex';
+      installBtn.classList.add('show');
+    }
+
+    /* Show banner after 4 seconds */
+    if (appBanner && !sessionStorage.getItem('appBannerClosed')) {
+      setTimeout(function () {
+        appBanner.classList.add('show');
+      }, 4000);
+    }
+  });
+
+  /* Install triggered */
+  function triggerInstall() {
+    if (!deferredPrompt) {
+      /* iOS / unsupported — show instructions */
+      showInstallInstructions();
+      return;
+    }
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function (choice) {
+      if (choice.outcome === 'accepted') {
+        console.log('✅ App installed');
+        if (appBanner) appBanner.classList.remove('show');
+      } else {
+        console.log('❌ Install dismissed');
+      }
+      deferredPrompt = null;
+    });
+  }
+
+  /* iOS / fallback instructions */
+  function showInstallInstructions() {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const msg = isIOS
+      ? '📲 iPhone එකේ install කරන්න:\n\n1. Safari එකේ Share (⬆️) button ඔබන්න\n2. "Add to Home Screen" තෝරන්න\n3. "Add" ඔබන්න\n\nඑතකොට home screen එකේ App එකක් ලෙස පෙනේවි!'
+      : '📲 App එකක් ලෙස install කරන්න:\n\n• Chrome/Edge: ⋮ menu → "Install app" හෝ "Add to Home Screen"\n• Firefox: ☰ menu → "Install"\n\niOS: Safari → Share (⬆️) → "Add to Home Screen"';
+    alert(msg);
+  }
+
+  /* Button click */
+  if (installBtn) {
+    installBtn.addEventListener('click', triggerInstall);
+  }
+  if (appBannerBtn) {
+    appBannerBtn.addEventListener('click', triggerInstall);
+  }
+
+  /* Banner close */
+  if (appBannerClose) {
+    appBannerClose.addEventListener('click', function () {
+      appBanner.classList.remove('show');
+      sessionStorage.setItem('appBannerClosed', '1');
+    });
+  }
+
+  /* If already installed, hide install button */
+  window.addEventListener('appinstalled', function () {
+    console.log('🎉 App installed successfully');
+    if (installBtn) installBtn.style.display = 'none';
+    if (appBanner) appBanner.classList.remove('show');
+    deferredPrompt = null;
+  });
+
+  /* Standalone mode (already installed) — hide buttons */
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+
+  if (isStandalone) {
+    if (installBtn) installBtn.style.display = 'none';
+    if (appBanner) appBanner.classList.remove('show');
+  }
+})();
+</script>
 </body>
 </html>
