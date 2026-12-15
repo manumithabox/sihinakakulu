@@ -532,10 +532,127 @@ footer small{opacity:.65;display:block;margin-top:8px}
 }
 .dl-steps li strong{color:var(--accent);display:block;margin-bottom:2px;font-size:.82rem;letter-spacing:.02em}
 .dl-note{font-size:.82rem;color:var(--muted);margin:10px 0 0;text-align:center}
+
+/* ============ 🎅 SANTA SLEIGH FLYING ANIMATION ============ */
+.santa-fly-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  overflow:hidden;
+}
+.santa-sleigh{
+  position:absolute;
+  top:9%;
+  left:-380px;
+  width:clamp(220px, 30vw, 360px);
+  will-change:transform;
+  animation:santaAcross 20s linear infinite;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(255,210,100,.55));
+}
+.santa-sleigh img,
+.santa-sleigh svg{
+  width:100%;
+  height:auto;
+  display:block;
+  animation:santaBob 1.7s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes santaAcross{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  5%{opacity:1}
+  95%{opacity:1}
+  100%{transform:translate3d(calc(100vw + 440px), -16px, 0);opacity:0}
+}
+@keyframes santaBob{
+  0%,100%{transform:translateY(0) rotate(-1.5deg) scaleY(1)}
+  25%{transform:translateY(-12px) rotate(1.8deg) scaleY(1.02)}
+  50%{transform:translateY(-4px) rotate(-1deg) scaleY(.98)}
+  75%{transform:translateY(-14px) rotate(2deg) scaleY(1.02)}
+}
+.santa-trail{
+  position:absolute;
+  top:55%;
+  right:85%;
+  width:140px;
+  height:60px;
+  background:radial-gradient(ellipse at right, rgba(255,220,120,.75), rgba(255,180,60,.25) 45%, transparent 75%);
+  filter:blur(6px);
+  border-radius:50%;
+  animation:trailPulse 1.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes trailPulse{
+  0%,100%{opacity:.55;transform:scaleX(.9)}
+  50%{opacity:.95;transform:scaleX(1.15)}
+}
+@media(max-width:600px){
+  .santa-sleigh{top:11%;width:190px;left:-230px}
+  @keyframes santaAcross{
+    0%{transform:translate3d(0,0,0);opacity:0}
+    5%{opacity:1}
+    95%{opacity:1}
+    100%{transform:translate3d(calc(100vw + 260px), -10px, 0);opacity:0}
+  }
+}
+/* වතුර බිංදු තදින් වැටෙන එක අඩු කිරීම */
+.water-canvas{
+  opacity:.28 !important;
+}
 </style>
 </head>
 <body>
 <canvas class="water-canvas" id="waterCanvas" aria-hidden="true"></canvas>
+<!-- 🎅 නත්තල් සීයාගේ Sleigh එක අහසේ පියාඹන කොටස -->
+<div class="santa-fly-layer" aria-hidden="true">
+  <div class="santa-sleigh">
+    <div class="santa-trail"></div>
+
+    <!-- ඔබගේ පින්තූරය santa.png ලෙස එම folder එකේ තියෙන්න ඕන -->
+    <img src="santa.png" alt="Santa Sleigh"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+
+    <!-- santa.png නැති වුනත් වැඩ කරන Built-in SVG Santa Sleigh -->
+    <svg viewBox="0 0 420 190" style="display:none" xmlns="http://www.w3.org/2000/svg">
+      <!-- රයින්ඩියර් 1 -->
+      <g transform="translate(270,65)">
+        <path d="M10 45 Q25 30 55 35 Q80 38 90 55 Q95 70 80 80 L65 85 L60 110 L52 110 L55 85 L30 85 L25 110 L17 110 L20 80 Q5 70 10 45Z" fill="#c96f2d"/>
+        <path d="M72 42 L82 20 L74 22 L68 40 M62 40 L52 15 L60 18 L66 38" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="72" cy="52" r="3" fill="#fff"/>
+        <circle cx="73" cy="52" r="1.5" fill="#000"/>
+        <path d="M40 48 Q50 66 65 48" stroke="#d62828" stroke-width="6" fill="none"/>
+        <circle cx="52" cy="64" r="4" fill="#ffd166"/>
+      </g>
+      <!-- රයින්ඩියර් 2 -->
+      <g transform="translate(185,70)">
+        <path d="M10 42 Q25 28 55 33 Q80 36 90 52 Q95 68 80 78 L65 82 L60 106 L52 106 L55 82 L30 82 L25 106 L17 106 L20 78 Q5 68 10 42Z" fill="#b85d1e"/>
+        <path d="M72 40 L82 18 L74 20 L68 38 M62 38 L52 13 L60 16 L66 36" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="72" cy="50" r="3" fill="#fff"/>
+        <circle cx="73" cy="50" r="1.5" fill="#000"/>
+        <path d="M40 46 Q50 64 65 46" stroke="#d62828" stroke-width="6" fill="none"/>
+        <circle cx="52" cy="62" r="4" fill="#ffd166"/>
+      </g>
+      <!-- කඹ -->
+      <path d="M105 85 Q150 105 190 90 M105 95 Q150 115 185 100" stroke="#8b4513" stroke-width="2.5" fill="none"/>
+      <!-- Sleigh -->
+      <path d="M15 95 Q10 65 45 65 L125 65 Q145 65 140 95 Z" fill="#d90429" stroke="#ffd166" stroke-width="4"/>
+      <path d="M5 98 Q60 125 135 108 Q150 105 152 92" stroke="#ffd166" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- තෑගි මල්ල -->
+      <path d="M12 68 Q5 35 45 30 Q75 28 82 62 Z" fill="#d4a373"/>
+      <rect x="20" y="42" width="14" height="14" rx="2" fill="#ef476f"/>
+      <rect x="36" y="38" width="16" height="16" rx="2" fill="#06d6a0"/>
+      <rect x="54" y="44" width="14" height="14" rx="2" fill="#118ab2"/>
+      <!-- Santa -->
+      <circle cx="105" cy="55" r="14" fill="#ffccd5"/>
+      <path d="M95 58 Q105 78 115 58 Z" fill="#fff"/>
+      <path d="M85 42 Q105 20 125 42 Q115 35 105 35 Q95 35 85 42Z" fill="#d90429"/>
+      <circle cx="125" cy="42" r="5" fill="#fff"/>
+      <path d="M92 68 Q105 88 118 68 Z" fill="#d90429"/>
+      <rect x="100" y="68" width="12" height="5" fill="#222"/>
+      <rect x="103" y="68" width="6" height="5" fill="#ffd166"/>
+    </svg>
+  </div>
+</div>
 
 <a class="skip" href="#main" data-i18n="skip">ප්‍රධාන අන්තර්ගතයට යන්න</a>
 
@@ -2935,6 +3052,65 @@ document.addEventListener('DOMContentLoaded', () => {
     if (installBtn) installBtn.style.display = 'none';
     if (appBanner) appBanner.classList.remove('show');
   }
+})();
+</script>
+<script>
+/* ============ ❄️ LIGHT SNOW / SPARKLE CANVAS (Heavy water drops fixed) ============ */
+(function(){
+  const canvas = document.getElementById('waterCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const flakes = [];
+  const COUNT = 28; // වතුර බිංදු වැඩියි නිසා ඉතා අඩුවෙන් තියනවා
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for(let i=0; i<COUNT; i++){
+    flakes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2 + 1,
+      speedY: Math.random() * 0.6 + 0.3,
+      drift: (Math.random() - 0.5) * 0.5,
+      alpha: Math.random() * 0.5 + 0.3,
+      star: Math.random() > 0.75
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for(const f of flakes){
+      f.y += f.speedY;
+      f.x += f.drift;
+      if(f.y > H + 5){ f.y = -5; f.x = Math.random() * W; }
+      if(f.x < -5) f.x = W + 5;
+      if(f.x > W + 5) f.x = -5;
+
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = '#ffffff';
+      if(f.star){
+        ctx.shadowColor = '#ffd166';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }else{
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
 })();
 </script>
 </body>
