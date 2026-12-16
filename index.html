@@ -491,6 +491,7 @@ footer small{opacity:.65;display:block;margin-top:8px}
 .song-audio .audio-err{color:#a01010;font-weight:700;margin-top:8px;font-size:.85rem;display:none}
 .song-audio.error .audio-err{display:block}
 @media(prefers-color-scheme:dark){.song-audio{background:rgba(20,35,48,.78)}}
+
 /* === DOWNLOAD APP BUTTON === */
 #downloadAppBtn,
 #installBtn.dl-btn{
@@ -533,124 +534,39 @@ footer small{opacity:.65;display:block;margin-top:8px}
 .dl-steps li strong{color:var(--accent);display:block;margin-bottom:2px;font-size:.82rem;letter-spacing:.02em}
 .dl-note{font-size:.82rem;color:var(--muted);margin:10px 0 0;text-align:center}
 
-/* ============ 🎅 SANTA SLEIGH FLYING ANIMATION ============ */
-.santa-fly-layer{
-  position:fixed;
+/* ============ 🎅 SANTA SLEIGH (podi + udata yana) ============ */
+#santaFly{
+  position:fixed !important;
   inset:0;
+  width:100vw;height:100vh;
   pointer-events:none;
-  z-index:3;
+  z-index:9990;
   overflow:hidden;
 }
-.santa-sleigh{
+#santaFly .sled{
   position:absolute;
-  top:9%;
-  left:-380px;
-  width:clamp(220px, 30vw, 360px);
+  top:0;left:0;
+  width:clamp(150px, 18vw, 230px);
   will-change:transform;
-  animation:santaAcross 20s linear infinite;
-  filter:drop-shadow(0 12px 22px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(255,210,100,.55));
+  opacity:0;
 }
-.santa-sleigh img,
-.santa-sleigh svg{
-  width:100%;
-  height:auto;
-  display:block;
-  animation:santaBob 1.7s ease-in-out infinite;
-  transform-origin:center;
-}
-@keyframes santaAcross{
-  0%{transform:translate3d(0,0,0);opacity:0}
-  5%{opacity:1}
-  95%{opacity:1}
-  100%{transform:translate3d(calc(100vw + 440px), -16px, 0);opacity:0}
-}
-@keyframes santaBob{
-  0%,100%{transform:translateY(0) rotate(-1.5deg) scaleY(1)}
-  25%{transform:translateY(-12px) rotate(1.8deg) scaleY(1.02)}
-  50%{transform:translateY(-4px) rotate(-1deg) scaleY(.98)}
-  75%{transform:translateY(-14px) rotate(2deg) scaleY(1.02)}
-}
-.santa-trail{
-  position:absolute;
-  top:55%;
-  right:85%;
-  width:140px;
-  height:60px;
-  background:radial-gradient(ellipse at right, rgba(255,220,120,.75), rgba(255,180,60,.25) 45%, transparent 75%);
-  filter:blur(6px);
-  border-radius:50%;
-  animation:trailPulse 1.4s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes trailPulse{
-  0%,100%{opacity:.55;transform:scaleX(.9)}
-  50%{opacity:.95;transform:scaleX(1.15)}
+#santaFly .sled img{
+  width:100%;height:auto;display:block;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.30)) drop-shadow(0 0 14px rgba(255,200,80,.55));
 }
 @media(max-width:600px){
-  .santa-sleigh{top:11%;width:190px;left:-230px}
-  @keyframes santaAcross{
-    0%{transform:translate3d(0,0,0);opacity:0}
-    5%{opacity:1}
-    95%{opacity:1}
-    100%{transform:translate3d(calc(100vw + 260px), -10px, 0);opacity:0}
-  }
-}
-/* වතුර බිංදු තදින් වැටෙන එක අඩු කිරීම */
-.water-canvas{
-  opacity:.28 !important;
+  #santaFly .sled{width:120px}
 }
 </style>
 </head>
 <body>
 <canvas class="water-canvas" id="waterCanvas" aria-hidden="true"></canvas>
-<!-- 🎅 නත්තල් සීයාගේ Sleigh එක අහසේ පියාඹන කොටස -->
-<div class="santa-fly-layer" aria-hidden="true">
-  <div class="santa-sleigh">
-    <div class="santa-trail"></div>
 
-    <!-- ඔබගේ පින්තූරය santa.png ලෙස එම folder එකේ තියෙන්න ඕන -->
-    <img src="santa.png" alt="Santa Sleigh"
-         onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-
-    <!-- santa.png නැති වුනත් වැඩ කරන Built-in SVG Santa Sleigh -->
-    <svg viewBox="0 0 420 190" style="display:none" xmlns="http://www.w3.org/2000/svg">
-      <!-- රයින්ඩියර් 1 -->
-      <g transform="translate(270,65)">
-        <path d="M10 45 Q25 30 55 35 Q80 38 90 55 Q95 70 80 80 L65 85 L60 110 L52 110 L55 85 L30 85 L25 110 L17 110 L20 80 Q5 70 10 45Z" fill="#c96f2d"/>
-        <path d="M72 42 L82 20 L74 22 L68 40 M62 40 L52 15 L60 18 L66 38" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <circle cx="72" cy="52" r="3" fill="#fff"/>
-        <circle cx="73" cy="52" r="1.5" fill="#000"/>
-        <path d="M40 48 Q50 66 65 48" stroke="#d62828" stroke-width="6" fill="none"/>
-        <circle cx="52" cy="64" r="4" fill="#ffd166"/>
-      </g>
-      <!-- රයින්ඩියර් 2 -->
-      <g transform="translate(185,70)">
-        <path d="M10 42 Q25 28 55 33 Q80 36 90 52 Q95 68 80 78 L65 82 L60 106 L52 106 L55 82 L30 82 L25 106 L17 106 L20 78 Q5 68 10 42Z" fill="#b85d1e"/>
-        <path d="M72 40 L82 18 L74 20 L68 38 M62 38 L52 13 L60 16 L66 36" stroke="#8b4513" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <circle cx="72" cy="50" r="3" fill="#fff"/>
-        <circle cx="73" cy="50" r="1.5" fill="#000"/>
-        <path d="M40 46 Q50 64 65 46" stroke="#d62828" stroke-width="6" fill="none"/>
-        <circle cx="52" cy="62" r="4" fill="#ffd166"/>
-      </g>
-      <!-- කඹ -->
-      <path d="M105 85 Q150 105 190 90 M105 95 Q150 115 185 100" stroke="#8b4513" stroke-width="2.5" fill="none"/>
-      <!-- Sleigh -->
-      <path d="M15 95 Q10 65 45 65 L125 65 Q145 65 140 95 Z" fill="#d90429" stroke="#ffd166" stroke-width="4"/>
-      <path d="M5 98 Q60 125 135 108 Q150 105 152 92" stroke="#ffd166" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <!-- තෑගි මල්ල -->
-      <path d="M12 68 Q5 35 45 30 Q75 28 82 62 Z" fill="#d4a373"/>
-      <rect x="20" y="42" width="14" height="14" rx="2" fill="#ef476f"/>
-      <rect x="36" y="38" width="16" height="16" rx="2" fill="#06d6a0"/>
-      <rect x="54" y="44" width="14" height="14" rx="2" fill="#118ab2"/>
-      <!-- Santa -->
-      <circle cx="105" cy="55" r="14" fill="#ffccd5"/>
-      <path d="M95 58 Q105 78 115 58 Z" fill="#fff"/>
-      <path d="M85 42 Q105 20 125 42 Q115 35 105 35 Q95 35 85 42Z" fill="#d90429"/>
-      <circle cx="125" cy="42" r="5" fill="#fff"/>
-      <path d="M92 68 Q105 88 118 68 Z" fill="#d90429"/>
-      <rect x="100" y="68" width="12" height="5" fill="#222"/>
-      <rect x="103" y="68" width="6" height="5" fill="#ffd166"/>
-    </svg>
+<!-- 🎅 නත්තල් සීයා (podi) -->
+<div id="santaFly" aria-hidden="true">
+  <div class="sled">
+    <img src="santa.png" alt="Santa Sleigh" onerror="this.style.display='none'">
   </div>
 </div>
 
@@ -1124,15 +1040,30 @@ const MONTHS = {
 };
 
 /* ============================================================
+   🧰 සාමාන්‍ය helpers
+   ============================================================ */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const curLang = () => document.documentElement.dataset.lang || 'si';
+const T = (key) => (I18N[curLang()] && I18N[curLang()][key]) || (I18N.si && I18N.si[key]) || key;
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=> el.classList.remove('show'), 2600);
+}
+
+/* ============================================================
    📲 DOWNLOAD / INSTALL APP LOGIC
    ============================================================ */
 let deferredInstallPrompt = null;
 
-// Chrome / Edge / Android — install prompt available
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  // header install button + banner + new download button all visible
   document.getElementById('installBtn')?.classList.add('show');
   const dl = document.getElementById('downloadAppBtn');
   if (dl) dl.classList.add('show');
@@ -1146,10 +1077,8 @@ window.addEventListener('appinstalled', () => {
   try { showToast('✅ App installed! 🎉'); } catch(e){}
 });
 
-// Main download / install click handler
 function triggerInstall(){
   if (deferredInstallPrompt) {
-    // Native prompt available → use it
     deferredInstallPrompt.prompt();
     deferredInstallPrompt.userChoice.then((choice) => {
       if (choice.outcome === 'accepted') {
@@ -1158,45 +1087,37 @@ function triggerInstall(){
       deferredInstallPrompt = null;
     });
   } else {
-    // Fallback → show manual instructions
     showDownloadInstructions();
   }
 }
 
-// Attach to both buttons
 ['downloadAppBtn','installBtn'].forEach(id => {
   document.getElementById(id)?.addEventListener('click', triggerInstall);
 });
 
-// Banner Install button too
 document.getElementById('appBannerBtn')?.addEventListener('click', triggerInstall);
+document.getElementById('appBannerClose')?.addEventListener('click', () => {
+  document.getElementById('appBanner')?.classList.remove('show');
+});
 
-// ---- Manual install instructions modal ----
 function showDownloadInstructions(){
   const ua = navigator.userAgent;
   const isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
   const isAndroid = /Android/i.test(ua);
-  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
   const isFirefox = /Firefox|FxiOS/i.test(ua);
 
   let steps = '';
-
   if (isIOS) {
-    steps = `
-      <li><strong>iPhone / iPad — Safari</strong>
+    steps = `<li><strong>iPhone / iPad — Safari</strong>
       Share (⬆️) බොත්තම ඔබන්න → <b>“Add to Home Screen”</b> තෝරන්න → <b>Add</b> ඔබන්න.</li>`;
   } else if (isAndroid) {
-    steps = `
-      <li><strong>Android — Chrome</strong>
+    steps = `<li><strong>Android — Chrome</strong>
       Menu (⋮) → <b>“Install app”</b> හෝ <b>“Add to Home Screen”</b> තෝරන්න.</li>`;
   } else if (isFirefox) {
-    steps = `
-      <li><strong>Firefox</strong>
+    steps = `<li><strong>Firefox</strong>
       Menu (☰) → <b>“Install”</b> / <b>“Add to Home Screen”</b> තෝරන්න.</li>`;
   } else {
-    // Desktop Chrome / Edge / Safari
-    steps = `
-      <li><strong>Chrome / Edge (ලැප්ටොප්)</strong>
+    steps = `<li><strong>Chrome / Edge (ලැප්ටොප්)</strong>
       Address bar එකේ දකුණු පැත්තේ <b>install icon (⊕ / ⬇️)</b> ඔබන්න.<br>
       හෝ Menu (⋮) → <b>“Install Sihina Kakulu”</b>.</li>
       <li><strong>Safari (Mac)</strong>
@@ -1213,1904 +1134,899 @@ function showDownloadInstructions(){
         <p class="dl-note">💡 Install කරගත්තට පස්සේ offline වුනත් open වෙනවා (PWA).</p>
       </div>
     </div>`;
+
   document.body.insertAdjacentHTML('beforeend', html);
   const modal = document.getElementById('dlModal');
-  const close = () => modal.remove();
-  modal.querySelector('#dlClose').addEventListener('click', close);
-  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  const close = () => modal?.remove();
+  document.getElementById('dlClose')?.addEventListener('click', close);
+  modal?.addEventListener('click', (e)=>{ if(e.target === modal) close(); });
 }
 
 /* ============================================================
-   🗣️ SINGLISH + TYPO ENGINE
+   📊 STATS
    ============================================================ */
-const SINGLISH_MARKERS = ['mata','oya','oyata','api','ape','denna','denne','kohomada','kohomd','mokakda','mokeda','monawada','kawuda','koheda','kohenda','karanna','ona','one','thiyena','thiyenawa','puluwanda','puluwan','danna','ganna','balanna','kiyanna','kiyanne','hondai','naha','ne','nae','owu','ow','karala','kiyala','walata','withara','ekata','ekath','ekak','eka','kattiya','lamai','lamayata','gedara','pansal','iskole','iskol','wedagath','sarakku','kiyanawada','pennanna','magen','mage','oyage','apita','mokada','ai','kawda','kohoma','nattan','naththam','kiyan','katha','karaganna','gaththa','giya','awa','yanna','enna','machan','malli','akka','ayya','nangi','putha','duwa'];
-
-const SINGLISH_KEYWORDS = {
-  greetings:['hi','hello','hey','ayubowan','hay','kohomada','kohomd','suba','machan','mchn','ado'],
-  thanks:['thank','thanks','sthuthi','stuthi','sthuti','thx'],
-  time:['time','wela','welaawa','welawa','taim'],
-  date:['date','ada','dinaya','dawasa','today'],
-  reports:['report','reports','ripot','riport','wartha','warthaa','warthawa','document','doc','lekhana','lekana'],
-  contact:['contact','phone','email','call','number','nambar','nambara','fon','konta','kontact','komtact'],
-  committee:['committee','kmitiya','komitiya','komity','member','members','president','secretary','treasurer','who','kawuda','kawda','lead','sabhapathi','sabapathi'],
-  donate:['donate','donation','help','support','contribute','adara','aadhara','udaw','udau','dayaka','salli','mudel','dana','dhanaya','dhanayak'],
-  gallery:['gallery','photo','picture','video','galeriya','galerya','photos','pic','vidio','poto'],
-  whatsapp_group:['whatsapp','whatsap','watsapp','group','gruup','grup','join','ekathu','ekatu','lanchana','link','whtsapp'],
-  about:['about','who are you','what is','society','samajaya','samaj','gana','mokakda','mokada','mokeda','kawuda'],
-  location:['where','location','address','village','lipinaya','lipina','koheda','kohenda','gama','gam','adress'],
-  purpose:['purpose','goal','aim','mission','aramuna','aramun','ilakka','target'],
-  members:['how many','members','count','kidek','kidda','kiya','kiyada','dennek'],
-  founder:['who made','creator','founder','developer','built','haduwa','hadapu','niramana','hada','hadaapu']
-};
-
-const SI_KEYWORDS = {
-  greetings: ['ආයුබෝවන්','හායි','හෙලෝ','සුබ','කොහොමද','කොහොම'],
-  thanks: ['ස්තූති','ස්තුති'],
-  time: ['වෙලාව','ටයිම්'],
-  date: ['දිනය','අද'],
-  reports: ['වාර්තා','ලේඛන','රිපෝට්'],
-  contact: ['සම්බන්ධ','දුරකථන','ඊමේල්','අමතන්න','නම්බර්','ෆෝන්','කෝල්'],
-  committee: ['කමිටු','සභාපති','සාමාජික','ලේඛිකා','කවුද'],
-  donate: ['ආධාර','උදව්','දායක','සල්ලි','මුදල්','දන්'],
-  gallery: ['ගැලරිය','ඡායාරූප','පින්තූර','වීඩියෝ','ෆොටෝ'],
-  whatsapp_group: ['සමූහ','එකතු','ගෲප්','ග්‍රූප්'],
-  about: ['අප','ගැන','සමාජය','මොකක්ද','කවුද'],
-  location: ['ලිපිනය','කොහෙද','ගම','ලිපින'],
-  purpose: ['අරමුණ','අරමුණු','ඉලක්ක'],
-  members: ['කීදෙනෙක්','සාමාජික'],
-  founder: ['හැදුවේ','නිර්මාණය','හදපු']
-};
-
-function levenshtein(a, b){
-  a = String(a).toLowerCase(); b = String(b).toLowerCase();
-  const m = a.length, n = b.length;
-  if(!m) return n; if(!n) return m;
-  const dp = Array.from({length: m+1}, () => new Array(n+1).fill(0));
-  for(let i = 0; i <= m; i++) dp[i][0] = i;
-  for(let j = 0; j <= n; j++) dp[0][j] = j;
-  for(let i = 1; i <= m; i++) for(let j = 1; j <= n; j++){
-    const c = a[i-1] === b[j-1] ? 0 : 1;
-    dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+c);
-  }
-  return dp[m][n];
-}
-function fuzzyMatch(text, keyword, maxDist){
-  maxDist = maxDist == null ? 1 : maxDist;
-  const s = String(text).toLowerCase(), kw = String(keyword).toLowerCase();
-  if(!kw) return false;
-  if(s.includes(kw)) return true;
-  const tokens = s.split(/[\s,.!?;:()\[\]{}"'\-]+/).filter(Boolean);
-  for(const tok of tokens){ if(levenshtein(tok, kw) <= maxDist) return true; }
-  return false;
-}
-function looksLikeSinglish(text){
-  const s = String(text).toLowerCase().trim();
-  if(!s || /[\u0D80-\u0DFF]/.test(s)) return false;
-  for(const m of SINGLISH_MARKERS){ if(new RegExp('\\b' + m + '\\b','i').test(s)) return true; }
-  for(const k in SINGLISH_KEYWORDS){ for(const kw of SINGLISH_KEYWORDS[k]){ if(fuzzyMatch(s, kw, 1)) return true; } }
-  return false;
-}
-function detectMode(text){
-  const s = String(text || '');
-  if(/[\u0D80-\u0DFF]/.test(s)) return 'si';
-  if(looksLikeSinglish(s)) return 'singlish';
-  return 'en';
-}
-function detectIntent(text){
-  const s = String(text || '').toLowerCase().trim();
-  if(!s) return 'fallback';
-  const order = ['greetings','thanks','time','date','reports','contact','committee','donate','gallery','whatsapp_group','location','purpose','members','founder','about'];
-  for(const key of order){
-    for(const kw of (SINGLISH_KEYWORDS[key]||[])){ if(fuzzyMatch(s, kw, kw.length <= 4 ? 1 : 2)) return key; }
-  }
-  for(const key of order){
-    for(const kw of (SI_KEYWORDS[key]||[])){ if(s.includes(kw)) return key; }
-  }
-  return 'fallback';
-}
-
-/* ============================================================
-   🤖 BOTS
-   ============================================================ */
-const BOTS = [
-  { id:'general', icon:'🤖', name:{si:'සාමාන්‍ය',en:'General',singlish:'General'},
-    welcome:{
-      si:(d)=>`ආයුබෝවන්! 🌸 මම ${d.brand} සාමාන්‍ය සහායකයා.\n\nමට අහන්න පුළුවන්:\n📅 වාර්තා • 📞 සම්බන්ධතා • 👥 කමිටුව\n🖼️ ගැලරිය • ❤️ ආධාර • 🆘 WhatsApp\n\nමොනවද දැනගන්න ඕන?`,
-      en:(d)=>`Hello! 🌸 I'm the ${d.brand} general assistant.\n\nAsk me about:\n📅 Reports • 📞 Contact • 👥 Committee\n🖼️ Gallery • ❤️ Donate • 🆘 WhatsApp\n\nWhat do you need?`,
-      singlish:(d)=>`Ayubowan! 🌸 Mama ${d.brand} general helper.\n\nMata ahanna puluwan:\n📅 Reports • 📞 Contact • 👥 Committee\n🖼️ Gallery • ❤️ Donate • 🆘 WhatsApp\n\nMonawada danaganna one?`
-    }
-  },
-  { id:'reports', icon:'📅', name:{si:'වාර්තා',en:'Reports',singlish:'Reports'},
-    welcome:{
-      si:(d)=>`📅 ආයුබෝවන්! මම වාර්තා සහායකයා.\n\nඅපගේ වාර්තා ${d.reports.length}ක් ඇත.`,
-      en:(d)=>`📅 Hello! I'm the Reports bot.\n\nWe have ${d.reports.length} reports.`,
-      singlish:(d)=>`📅 Hello! Mama Reports bot.\n\nApe reports ${d.reports.length} k thiyenawa.`
-    }
-  },
-  { id:'committee', icon:'👥', name:{si:'කමිටුව',en:'Committee',singlish:'Committee'},
-    welcome:{
-      si:(d)=>`👥 ආයුබෝවන්! මම කමිටු සහායකයා.\n\nඅපගේ කමිටුවේ ${d.committee.length} දෙනෙක් සිටී.`,
-      en:(d)=>`👥 Hello! I'm the Committee bot.\n\nOur committee has ${d.committee.length} members.`,
-      singlish:(d)=>`👥 Hello! Mama Committee bot.\n\nApe committee eke ${d.committee.length} dennek innawa.`
-    }
-  },
-  { id:'donate', icon:'❤️', name:{si:'ආධාර',en:'Donate',singlish:'Donate'},
-    welcome:{
-      si:(d)=>`❤️ ආයුබෝවන්! මම ආධාර සහායකයා.\n\n💬 WhatsApp: ${d.whatsapp}\n📞 ඇමතුම්: ${d.phone}`,
-      en:(d)=>`❤️ Hello! I'm the Donation bot.\n\n💬 WhatsApp: ${d.whatsapp}\n📞 Calls: ${d.phone}`,
-      singlish:(d)=>`❤️ Hello! Mama Donate bot.\n\n💬 WhatsApp: ${d.whatsapp}\n📞 Calls: ${d.phone}`
-    }
-  },
-  { id:'kids', icon:'🌸', name:{si:'ළමා මිතුරා',en:'Kids Buddy',singlish:'Kids Buddy'},
-    welcome:{
-      si:(d)=>`🌸 හායි පොඩි එකා! මම ඔයාගේ මිතුරා.\n\nමට කියන්න මොනවද දැනගන්න ඕන කියලා!`,
-      en:(d)=>`🌸 Hi little one! I'm your buddy.\n\nTell me what you want to know!`,
-      singlish:(d)=>`🌸 Hi podi eka! Mama oyage buddy.\n\nMata kiyanna monawada danaganna one kiyala!`
-    }
-  }
-];
-
-/* ============================================================
-   🤖 AI RESPONSES
-   ============================================================ */
-function aiData(){
-  return {
-    brand: t('brand'), village: t('village'), founded: fmtDate(FOUNDED_DATE), members: MEMBERS_TOTAL,
-    phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email,
-    youtube: CONTACT.youtube, tiktok: CONTACT.tiktok,
-    address: LANG === 'en' ? CONTACT.address_en : CONTACT.address_si,
-    purpose: t('about.purpose'),
-    reports: REPORTS.map(r => ({ title: tr(r,'title'), date: fmtDate(r.date) })),
-    committee: COMMITTEE.map(c => ({
-      icon: c.icon,
-      name: c['name_'+LANG] || c.name_si,
-      role: ROLES[c.key] ? ROLES[c.key][LANG] : c.key,
-      phone: c.phone
-    })),
-    imgCount: GALLERY.filter(g => g.type === 'image').length,
-    vidCount: GALLERY.filter(g => g.type === 'video').length,
-    whatsappGroup: CONTACT.whatsapp_group
-  };
-}
-
-const AI_RESPONSES = {
-  reports: {
-    si: (d) => `📅 අපගේ වාර්තා ${d.reports.length}ක් ඇත:\n\n${d.reports.map((r,i)=>`${i+1}. ${r.title}\n   └ ${r.date}`).join('\n\n')}\n\n📌 වාර්තා කොටසට ගොස් බලන්න!`,
-    en: (d) => `📅 We have ${d.reports.length} reports:\n\n${d.reports.map((r,i)=>`${i+1}. ${r.title}\n   └ ${r.date}`).join('\n\n')}\n\n📌 Visit Reports section!`,
-    singlish: (d) => `📅 Ape reports ${d.reports.length} k thiyenawa:\n\n${d.reports.map((r,i)=>`${i+1}. ${r.title}\n   └ ${r.date}`).join('\n\n')}\n\n📌 Reports section ekata gihin balanna!`
-  },
-  contact: {
-    si: (d) => `📞 අප හා සම්බන්ධ වන්න:\n\n📱 දුරකථන: ${d.phone}\n💬 WhatsApp: ${d.whatsapp}\n📧 Email: ${d.email}\n▶️ YouTube: ${d.youtube}\n🎵 TikTok: ${d.tiktok}\n📍 ලිපිනය: ${d.address}`,
-    en: (d) => `📞 Contact us:\n\n📱 Phone: ${d.phone}\n💬 WhatsApp: ${d.whatsapp}\n📧 Email: ${d.email}\n▶️ YouTube: ${d.youtube}\n🎵 TikTok: ${d.tiktok}\n📍 Address: ${d.address}`,
-    singlish: (d) => `📞 Ape contact:\n\n📱 Phone: ${d.phone}\n💬 WhatsApp: ${d.whatsapp}\n📧 Email: ${d.email}\n▶️ YouTube: ${d.youtube}\n🎵 TikTok: ${d.tiktok}\n📍 Address: ${d.address}`
-  },
-  committee: {
-    si: (d) => `👥 අපගේ කමිටුව (${d.committee.length} දෙනෙක්):\n\n${d.committee.map(c=>`${c.icon} ${c.name}\n   └ ${c.role}${c.phone ? '\n   📞 ' + c.phone : ''}`).join('\n\n')}`,
-    en: (d) => `👥 Our committee (${d.committee.length} members):\n\n${d.committee.map(c=>`${c.icon} ${c.name}\n   └ ${c.role}${c.phone ? '\n   📞 ' + c.phone : ''}`).join('\n\n')}`,
-    singlish: (d) => `👥 Ape committee (${d.committee.length} dennek):\n\n${d.committee.map(c=>`${c.icon} ${c.name}\n   └ ${c.role}${c.phone ? '\n   📞 ' + c.phone : ''}`).join('\n\n')}`
-  },
-  donate: {
-    si: (d) => `❤️ අපට ආධාර කරන්න:\n\n💬 WhatsApp: ${d.whatsapp}\n📞 ඇමතුම්: ${d.phone}\n\n💝 ඕනෑම කුඩා උදව්වක් වටිනවා!`,
-    en: (d) => `❤️ Support us:\n\n💬 WhatsApp: ${d.whatsapp}\n📞 Calls: ${d.phone}\n\n💝 Every small help matters!`,
-    singlish: (d) => `❤️ Ape utte help karanna:\n\n💬 WhatsApp: ${d.whatsapp}\n📞 Calls: ${d.phone}\n\n💝 Podi udawwak wunath watinawa!`
-  },
-  gallery: {
-    si: (d) => `🖼️ ගැලරියේ:\n\n📸 ඡායාරූප: ${d.imgCount}\n🎥 වීඩියෝ: ${d.vidCount}\n\n📌 ගැලරිය කොටසට ගොස් බලන්න!`,
-    en: (d) => `🖼️ In gallery:\n\n📸 Photos: ${d.imgCount}\n🎥 Videos: ${d.vidCount}\n\n📌 Visit Gallery section!`,
-    singlish: (d) => `🖼️ Gallery eke:\n\n📸 Photos: ${d.imgCount}\n🎥 Videos: ${d.vidCount}\n\n📌 Gallery section ekata gihin balanna!`
-  },
-  whatsapp_group: {
-    si: (d) => `🟢 WhatsApp සමූහයට එකතු වන්න:\n\n${d.whatsappGroup}\n\n☝️ Link එක ක්ලික් කරන්න!`,
-    en: (d) => `🟢 Join our WhatsApp group:\n\n${d.whatsappGroup}\n\n☝️ Click the link above!`,
-    singlish: (d) => `🟢 Ape WhatsApp group ekata join wela ganna:\n\n${d.whatsappGroup}\n\n☝️ Above link eka click karanna!`
-  },
-  about: {
-    si: (d) => `🌸 ${d.brand}\n\n📍 ${d.village}\n📅 ආරම්භය: ${d.founded}\n👥 සාමාජිකයන්: ${d.members}\n\n🎯 අරමුණ:\n${d.purpose}`,
-    en: (d) => `🌸 ${d.brand}\n\n📍 ${d.village}\n📅 Founded: ${d.founded}\n👥 Members: ${d.members}\n\n🎯 Our purpose:\n${d.purpose}`,
-    singlish: (d) => `🌸 ${d.brand}\n\n📍 ${d.village}\n📅 Start: ${d.founded}\n👥 Members: ${d.members}\n\n🎯 Purpose:\n${d.purpose}`
-  },
-  location: { si: (d) => `📍 ලිපිනය:\n${d.address}`, en: (d) => `📍 Address:\n${d.address}`, singlish: (d) => `📍 Address:\n${d.address}` },
-  members: { si: (d) => `👥 සාමාජිකයන් ${d.members}ක් සිටී.`, en: (d) => `👥 ${d.members} members.`, singlish: (d) => `👥 Members ${d.members} k innawa.` },
-  purpose: { si: (d) => `🎯 ${d.purpose}`, en: (d) => `🎯 ${d.purpose}`, singlish: (d) => `🎯 ${d.purpose}` },
-  founder: { si: () => `✍️ නිර්මාණය: Thenuja Manumitha`, en: () => `✍️ Made by: Thenuja Manumitha`, singlish: () => `✍️ Meka hadapu kenek: Thenuja Manumitha` },
-  thanks: { si: () => `ස්තූතියි! 😊`, en: () => `You're welcome! 😊`, singlish: () => `Sthuthi! 😊` },
-  time: {
-    si: () => `🕐 වෙලාව: ${new Date().toLocaleTimeString('si-LK')}`,
-    en: () => `🕐 Time: ${new Date().toLocaleTimeString('en-US')}`,
-    singlish: () => `🕐 Welaawa: ${new Date().toLocaleTimeString('en-US')}`
-  },
-  date: {
-    si: () => `📅 අද: ${new Date().toLocaleDateString('si-LK',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`,
-    en: () => `📅 Today: ${new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`,
-    singlish: () => `📅 Ada: ${new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`
-  },
-  greetings: {
-    si: (d) => `ආයුබෝවන්! 🌸 කොහොමද? මම ${d.brand} AI. වාර්තා, සම්බන්ධතා, කමිටුව, ගැලරිය ගැන අහන්න!`,
-    en: (d) => `Hello! 🌸 How are you? I'm the ${d.brand} AI. Ask about reports, contact, committee, gallery!`,
-    singlish: (d) => `Ayubowan! 🌸 Kohomada? Mama ${d.brand} AI. Reports, contact, committee, gallery gana ahanna!`
-  },
-  fallback: {
-    si: "මට ඒක තේරුණේ නෑ 😅\n\nඅහන්න:\n• 'වාර්තා මොනවද?'\n• 'සම්බන්ධතා දෙන්න'\n• 'කමිටුව කවුද?'\n• 'ආධාර කරන්නේ කොහොමද?'\n• 'WhatsApp ගෲප් එක'",
-    en: "I didn't get that 😅\n\nTry:\n• 'What reports?'\n• 'Contact info'\n• 'Committee members?'\n• 'How to donate?'\n• 'WhatsApp group'",
-    singlish: "Mata eka therune na 😅\n\nAhanna:\n• 'Reports monawada?'\n• 'Contact denna'\n• 'Committee kawuda?'\n• 'Adara kohomada?'\n• 'WhatsApp group eka'"
-  }
-};
-
-/* ============================================================
-   ⚙️ MAIN SCRIPT
-   ============================================================ */
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-let LANG = (localStorage.getItem('sk_lang') || 'si');
-let reportQuery = '', reportSort = 'new', galleryFilter = 'all', currentLbIndex = -1;
-let currentBot = 'general';
-
-function t(k){ return (I18N[LANG] && I18N[LANG][k]) || k; }
-function tr(obj, base){ return obj[base + '_' + LANG] || obj[base + '_si'] || ''; }
-
-function escapeHtml(s){
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function fmtDate(iso){
-  if(!iso) return '—';
-  const p = String(iso).split('-').map(Number);
-  if(p.length < 3 || !p[0]) return iso;
-  return p[2] + ' ' + MONTHS[LANG][p[1]-1] + ' ' + p[0];
-}
-function ytEmbed(url){
-  if(!url) return null;
-  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
-  return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] : null;
-}
-function mediaCandidates(u){
-  const raw = String(u == null ? '' : u);
-  const out = new Set();
-  const push = v => out.add(encodeURI(v));
-  push(raw); push(raw.normalize('NFC')); push(raw.normalize('NFD'));
-  const single = raw.replace(/\s+/g, ' ');
-  push(single); push(single.normalize('NFC')); push(single.normalize('NFD'));
-  const dotted = raw.replace(/\.\.(\w+)$/, '.$1');
-  push(dotted); push(dotted.replace(/\s+/g, ' '));
-  return [...out];
-}
-window.tryNextImg = function(img){
-  const rest = (img.dataset.cands || '').split('|').filter(Boolean);
-  if(!rest.length){
-    img.onerror = null;
-    img.style.background = 'linear-gradient(135deg,#f6e8f0,#efe3f6)';
-    img.alt = '⚠️'; img.title = 'Missing: ' + (img.dataset.orig || '');
-    return;
-  }
-  const next = rest.shift();
-  img.dataset.cands = rest.join('|');
-  img.src = next;
-};
-
-function toast(msg){
-  const el = $('#toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 2200);
-}
-async function copyText(text, okMsg){
-  try{
-    if(navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(text);
-    }else{
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-      document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); ta.remove();
-    }
-    toast(okMsg || t('copied'));
-    if(navigator.vibrate) navigator.vibrate(15);
-  }catch(e){ toast(t('copy_fail')); }
-}
-
-/* ---------- Theme ---------- */
-function applyTheme(theme){
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem('sk_theme', theme);
-  const meta = $('#themeColor');
-  if(meta) meta.content = theme === 'dark' ? '#141019' : '#7b155d';
-}
-function toggleTheme(){
-  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-}
-
-/* ---------- Custom theme colors ---------- */
-function applyCustomColors(){
-  const custom = JSON.parse(localStorage.getItem('sk_custom') || 'null');
-  if(!custom) return;
-  const root = document.documentElement.style;
-  if(custom.accent) root.setProperty('--accent', custom.accent);
-  if(custom.heading) root.setProperty('--heading', custom.heading);
-  if(custom.paper) root.setProperty('--paper', custom.paper);
-  if(custom.selBg) root.setProperty('--sel-bg', custom.selBg);
-}
-
-function openThemeModal(){
-  const custom = JSON.parse(localStorage.getItem('sk_custom') || '{}');
-  const cs = getComputedStyle(document.documentElement);
-  const curAccent = custom.accent || cs.getPropertyValue('--accent').trim() || '#b51d72';
-  const curHeading = custom.heading || cs.getPropertyValue('--heading').trim() || '#60247e';
-  const curPaper = custom.paper || cs.getPropertyValue('--paper').trim() || '#fffafc';
-  const curSel = custom.selBg || cs.getPropertyValue('--sel-bg').trim() || '#ff8fc8';
-  $('#skC-accent').value = curAccent;
-  $('#skC-heading').value = curHeading;
-  $('#skC-paper').value = curPaper;
-  $('#skC-sel').value = curSel;
-  $('#skThemeModal').classList.add('show');
-}
-function closeThemeModal(){ $('#skThemeModal').classList.remove('show'); }
-
-/* ---------- Language ---------- */
-function setLang(lang, save){
-  LANG = lang;
-  document.documentElement.dataset.lang = lang;
-  document.documentElement.lang = lang;
-  if(save !== false) localStorage.setItem('sk_lang', lang);
-  $$('[data-i18n]').forEach(el => {
-    const k = el.dataset.i18n;
-    const v = t(k);
-    if(v && v !== k) el.textContent = v;
-  });
-  $$('[data-i18n-placeholder]').forEach(el => {
-    const k = el.dataset.i18nPlaceholder;
-    const v = t(k);
-    if(v && v !== k) el.placeholder = v;
-  });
-  $('#langBtn').textContent = t('lang.toggle');
-  // Re-render dynamic sections
-  renderStats();
-  renderReports();
-  renderGallery();
-  renderCommittee();
-  renderContacts();
-  initBirthdays();
-  $('#foundedDate').textContent = fmtDate(FOUNDED_DATE);
-  renderBots();
-}
-
-/* ---------- Stats ---------- */
 function renderStats(){
-  const grid = $('#statsGrid');
+  const grid = document.getElementById('statsGrid');
   if(!grid) return;
-  const mediaCount = GALLERY.filter(g => g.type === 'image' || g.type === 'video').length;
-  const foundedYear = FOUNDED_DATE.split('-')[0];
-  grid.innerHTML = `
-    <div class="stat reveal"><span class="si">🌸</span><strong>${MEMBERS_TOTAL}</strong><span class="lbl">${t('stats.members')}</span></div>
-    <div class="stat reveal"><span class="si">📅</span><strong>${REPORTS.length}</strong><span class="lbl">${t('stats.reports')}</span></div>
-    <div class="stat reveal"><span class="si">🖼️</span><strong>${mediaCount}</strong><span class="lbl">${t('stats.media')}</span></div>
-    <div class="stat reveal"><span class="si">🎂</span><strong>${foundedYear}</strong><span class="lbl">${t('stats.founded')}</span></div>`;
+  const items = [
+    { icon:'👧', value: MEMBERS_TOTAL, lbl: T('stats.members') },
+    { icon:'📅', value: REPORTS.length, lbl: T('stats.reports') },
+    { icon:'🖼️', value: GALLERY.length, lbl: T('stats.media') },
+    { icon:'🌸', value: (FOUNDED_DATE || '2026').slice(0,4), lbl: T('stats.founded') }
+  ];
+  grid.innerHTML = items.map(i => `
+    <div class="stat reveal">
+      <span class="si">${i.icon}</span>
+      <strong>${i.value}</strong>
+      <span class="lbl">${i.lbl}</span>
+    </div>`).join('');
   observeReveals();
 }
 
-/* ---------- Reports ---------- */
-function renderReports(){
-  const list = $('#reportsList');
-  if(!list) return;
-  let items = [...REPORTS];
-  if(reportQuery){
-    const q = reportQuery.toLowerCase();
-    items = items.filter(r => (tr(r,'title') + ' ' + tr(r,'name') + ' ' + tr(r,'class') + ' ' + tr(r,'content')).toLowerCase().includes(q));
-  }
-  items.sort((a,b) => reportSort === 'new' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
-  const countEl = $('#reportCount');
-  if(countEl) countEl.textContent = `(${items.length} ${t('reports.count')})`;
-  if(!items.length){ list.innerHTML = `<div class="empty card"><p>${t('reports.empty')}</p></div>`; return; }
-  list.innerHTML = items.map(r => `
-    <article class="card report-card reveal">
-      <h3>${escapeHtml(tr(r,'title'))}</h3>
-      <div class="report-meta">
-        <span class="tag tag-name">📍 ${escapeHtml(tr(r,'name'))}</span>
-        <span class="tag tag-class">${escapeHtml(tr(r,'class'))}</span>
-        <span class="tag">📅 ${fmtDate(r.date)}</span>
-      </div>
-      <div class="report">${escapeHtml(tr(r,'content'))}</div>
-      ${r.pdf ? `<div class="card-actions"><a href="${encodeURI(r.pdf)}" target="_blank" rel="noopener" class="file-badge file-pdf">${t('pdf')} · ${t('pdf.act')}</a></div>` : ''}
-    </article>`).join('');
-  observeReveals();
-}
-
-/* ---------- Gallery ---------- */
-function renderGallery(){
-  const grid = $('#galleryGrid');
-  if(!grid) return;
-  const items = galleryFilter === 'all' ? GALLERY : GALLERY.filter(g => g.type === galleryFilter);
-  if(!items.length){ grid.innerHTML = `<div class="empty card"><p>${t('gallery.empty')}</p></div>`; return; }
-  grid.innerHTML = items.map((g,i) => {
-    const cap = escapeHtml(tr(g,'cap'));
-    if(g.type === 'image'){
-      const cands = mediaCandidates(g.url);
-      const primary = cands[0];
-      const rest = cands.slice(1).join('|');
-      return `<figure class="gitem" data-idx="${i}" data-type="image">
-        <img src="${primary}" alt="${cap}" loading="lazy" data-cands="${rest}" data-orig="${escapeHtml(g.url)}" onerror="tryNextImg(this)">
-        <figcaption class="gcap">${cap}</figcaption>
-      </figure>`;
-    }
-    // video
-    const emb = ytEmbed(g.url);
-    if(emb){
-      return `<figure class="gitem" data-idx="${i}" data-type="video">
-        <iframe src="${emb}" title="${cap}" loading="lazy" allowfullscreen></iframe>
-        <figcaption class="gcap">${cap}</figcaption>
-      </figure>`;
-    }
-    return `<figure class="gitem" data-idx="${i}" data-type="video">
-      <video src="${encodeURI(g.url)}" controls preload="metadata" playsinline></video>
-      <figcaption class="gcap">${cap}</figcaption>
-    </figure>`;
-  }).join('');
-}
-
-/* ---------- Committee ---------- */
+/* ============================================================
+   👥 COMMITTEE
+   ============================================================ */
 function renderCommittee(){
-  const grid = $('#committeeGrid');
+  const grid = document.getElementById('committeeGrid');
   if(!grid) return;
-  grid.innerHTML = COMMITTEE.map(c => {
-    const name = c['name_' + LANG] || c.name_si;
-    const role = ROLES[c.key] ? ROLES[c.key][LANG] : c.key;
-    const phone = normalizePhone(c.phone);
-    const callHref = phone ? 'tel:' + phone : '#';
-    const waHref = phone ? 'https://wa.me/' + phone.replace('+','') : '#';
+  const l = curLang();
+  grid.innerHTML = COMMITTEE.map(m => {
+    const name = l === 'en' ? m.name_en : m.name_si;
+    const role = (ROLES[m.key] && ROLES[m.key][l === 'en' ? 'en' : 'si']) || '';
+    const phone = normalizePhone(m.phone);
+    let actions = '';
+    if(phone){
+      const digits = phone.replace('+','');
+      actions = `<div class="person-actions">
+        <a class="person-btn call" href="tel:${phone}" aria-label="Call">📞</a>
+        <a class="person-btn wa" href="https://wa.me/${digits}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      </div>`;
+    }
     return `<div class="person reveal">
-      <span class="pi">${c.icon}</span>
-      <h4>${escapeHtml(name)}</h4>
-      <p>${escapeHtml(role)}</p>
-      ${phone ? `<div class="person-actions">
-        <a class="person-btn call" href="${callHref}" aria-label="Call">📞</a>
-        <a class="person-btn wa" href="${waHref}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-      </div>` : ''}
+      <span class="pi">${m.icon}</span>
+      <h4>${name}</h4>
+      <p>${role}</p>
+      ${actions}
     </div>`;
   }).join('');
   observeReveals();
 }
 
-/* ---------- Contacts ---------- */
-function renderContacts(){
-  const grid = $('#contactGrid');
+/* ============================================================
+   📅 REPORTS
+   ============================================================ */
+let reportState = { q:'', sort:'new' };
+
+function renderReports(){
+  const list = document.getElementById('reportsList');
+  if(!list) return;
+  const l = curLang();
+  const q = reportState.q.trim().toLowerCase();
+
+  let rows = REPORTS.slice();
+  rows.sort((a,b) => reportState.sort === 'old'
+    ? a.date.localeCompare(b.date)
+    : b.date.localeCompare(a.date));
+
+  if(q){
+    rows = rows.filter(r => {
+      const hay = [r.title_si,r.title_en,r.name_si,r.name_en,r.class_si,r.class_en,r.content_si,r.content_en,r.date]
+        .join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  const count = document.getElementById('reportCount');
+  if(count) count.textContent = rows.length + ' ' + T('reports.count');
+
+  if(!rows.length){
+    list.innerHTML = `<div class="empty"><p>${T('reports.empty')}</p></div>`;
+    return;
+  }
+
+  list.innerHTML = rows.map(r => {
+    const title   = l === 'en' ? r.title_en   : r.title_si;
+    const content = l === 'en' ? r.content_en : r.content_si;
+    const name    = l === 'en' ? r.name_en    : r.name_si;
+    const cls     = l === 'en' ? r.class_en   : r.class_si;
+    const d       = new Date(r.date);
+    const dateStr = d.getDate() + ' ' + MONTHS[l][d.getMonth()] + ' ' + d.getFullYear();
+    const pdf     = r.pdf ? `<a class="btn small" href="${encodeURI(r.pdf)}" target="_blank" rel="noopener">${T('pdf.act')}</a>` : '';
+    return `<div class="card reveal">
+      <div class="report-meta">
+        <span class="tag">${dateStr}</span>
+        <span class="tag tag-name">${name}</span>
+        <span class="tag tag-class">${cls}</span>
+      </div>
+      <h3>${title}</h3>
+      <div class="report">${content}</div>
+      <div class="card-actions">
+        ${pdf}
+        ${r.pdf ? `<span class="file-badge file-pdf">${T('pdf')}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  observeReveals();
+}
+
+/* ============================================================
+   🖼️ GALLERY + LIGHTBOX
+   ============================================================ */
+let galleryState = 'all';
+let galleryList = [];
+let lbIndex = -1;
+
+function toEmbed(url){
+  try{
+    const u = new URL(url, location.href);
+    if(u.hostname.includes('youtu.be')) return 'https://www.youtube.com/embed' + u.pathname;
+    if(u.hostname.includes('youtube.com')){
+      if(u.pathname.startsWith('/embed/')) return url;
+      if(u.pathname.startsWith('/shorts/')) return 'https://www.youtube.com/embed/' + u.pathname.split('/')[2];
+      const v = u.searchParams.get('v');
+      if(v) return 'https://www.youtube.com/embed/' + v;
+    }
+  }catch(e){}
+  return '';
+}
+
+function renderGallery(){
+  const grid = document.getElementById('galleryGrid');
   if(!grid) return;
+  const l = curLang();
+  const items = GALLERY.filter(g => galleryState === 'all' || g.type === galleryState);
+  galleryList = items;
+
+  if(!items.length){
+    grid.innerHTML = `<div class="empty"><p>${T('gallery.empty')}</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map((g,i) => {
+    const cap = l === 'en' ? g.cap_en : g.cap_si;
+    let media;
+    if(g.type === 'image'){
+      media = `<img src="${encodeURI(g.url)}" alt="${cap}" loading="lazy" data-i="${i}">`;
+    } else {
+      const emb = toEmbed(g.url);
+      media = emb
+        ? `<iframe src="${emb}" title="${cap}" loading="lazy" allowfullscreen></iframe>`
+        : `<video src="${encodeURI(g.url)}" controls preload="metadata"></video>`;
+    }
+    return `<figure class="gitem" data-i="${i}">${media}<figcaption class="gcap">${cap}</figcaption></figure>`;
+  }).join('');
+
+  grid.querySelectorAll('.gitem').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if(e.target.tagName === 'IFRAME' || e.target.tagName === 'VIDEO') return;
+      openLightbox(Number(el.dataset.i));
+    });
+  });
+}
+
+function openLightbox(i){
+  const box = document.getElementById('lightbox');
+  const content = document.getElementById('lbContent');
+  const cap = document.getElementById('lbCaption');
+  if(!box || !content) return;
+  const g = galleryList[i];
+  if(!g) return;
+  lbIndex = i;
+  const l = curLang();
+  const c = l === 'en' ? g.cap_en : g.cap_si;
+
+  if(g.type === 'image'){
+    content.innerHTML = `<img src="${encodeURI(g.url)}" alt="${c}">`;
+  } else {
+    const emb = toEmbed(g.url);
+    content.innerHTML = emb
+      ? `<iframe src="${emb}" allowfullscreen></iframe>`
+      : `<video src="${encodeURI(g.url)}" controls autoplay></video>`;
+  }
+  if(cap) cap.textContent = `${c}  (${i+1}/${galleryList.length})`;
+  box.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const prev = document.getElementById('lbPrev');
+  const next = document.getElementById('lbNext');
+  if(prev) prev.disabled = i <= 0;
+  if(next) next.disabled = i >= galleryList.length - 1;
+}
+
+function closeLightbox(){
+  const box = document.getElementById('lightbox');
+  const content = document.getElementById('lbContent');
+  box?.classList.remove('open');
+  if(content) content.innerHTML = '';
+  document.body.style.overflow = '';
+  lbIndex = -1;
+}
+
+function initLightbox(){
+  document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev')?.addEventListener('click', () => {
+    if(lbIndex > 0) openLightbox(lbIndex - 1);
+  });
+  document.getElementById('lbNext')?.addEventListener('click', () => {
+    if(lbIndex < galleryList.length - 1) openLightbox(lbIndex + 1);
+  });
+  document.getElementById('lightbox')?.addEventListener('click', (e) => {
+    if(e.target.id === 'lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    const open = document.getElementById('lightbox')?.classList.contains('open');
+    if(!open) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowLeft' && lbIndex > 0) openLightbox(lbIndex - 1);
+    if(e.key === 'ArrowRight' && lbIndex < galleryList.length - 1) openLightbox(lbIndex + 1);
+  });
+}
+
+/* ============================================================
+   🎂 BIRTHDAYS
+   ============================================================ */
+let bdayFilter = 'upcoming';
+
+function parseDate(s){
+  const [y,m,d] = s.split('-').map(Number);
+  return { y, m, d };
+}
+function daysUntil(dateStr){
+  const { m, d } = parseDate(dateStr);
+  const now = new Date(); now.setHours(0,0,0,0);
+  let next = new Date(now.getFullYear(), m - 1, d);
+  if(next < now) next = new Date(now.getFullYear() + 1, m - 1, d);
+  return Math.round((next - now) / 86400000);
+}
+function ageOn(dateStr){
+  const { y, m, d } = parseDate(dateStr);
+  const r = new Date();
+  let age = r.getFullYear() - y;
+  if((r.getMonth() + 1) < m || ((r.getMonth() + 1) === m && r.getDate() < d)) age--;
+  return age;
+}
+
+function renderBirthdays(){
+  const grid = document.getElementById('birthdayGrid');
+  const wrap = document.getElementById('todayBirthdayWrap');
+  if(!grid) return;
+  const l = curLang();
+  const today = BIRTHDAYS.filter(b => daysUntil(b.date) === 0);
+
+  /* today banner */
+  if(wrap){
+    if(today.length){
+      const names = today.map(b => `<span class="tbb-name">🎉 ${b.name}</span>`).join('');
+      const confetti = Array.from({length: 26}).map(() => {
+        const left = Math.random() * 100;
+        const dur = 3 + Math.random() * 3;
+        const delay = Math.random() * 3;
+        const size = 6 + Math.random() * 8;
+        const colors = ['#ff6bb5','#ffd166','#7ee0a5','#4fc3f7','#a06bff','#ffffff'];
+        const c = colors[(Math.random()*colors.length)|0];
+        return `<span class="confetti" style="left:${left.toFixed(1)}%;width:${size.toFixed(0)}px;height:${(size*1.6).toFixed(0)}px;background:${c};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${dur.toFixed(1)}s;animation-delay:-${delay.toFixed(1)}s"></span>`;
+      }).join('');
+      wrap.innerHTML = `<div class="today-bday-banner">
+        <div class="confetti-layer">${confetti}</div>
+        <h3>🎂 ${T('birthday.today')}</h3>
+        <p class="tbb-sub">${T('birthday.wish')}</p>
+        <div class="tbb-names">${names}</div>
+      </div>`;
+    } else {
+      wrap.innerHTML = '';
+    }
+  }
+
+  let rows = BIRTHDAYS.slice();
+  if(bdayFilter === 'today'){
+    rows = rows.filter(b => daysUntil(b.date) === 0);
+  } else if(bdayFilter === 'upcoming'){
+    rows.sort((a,b) => daysUntil(a.date) - daysUntil(b.date));
+  } else {
+    rows.sort((a,b) => {
+      const A = parseDate(a.date), B = parseDate(b.date);
+      return (A.m - B.m) || (A.d - B.d);
+    });
+  }
+
+  if(!rows.length){
+    grid.innerHTML = `<div class="bday-empty">${T('birthday.none_today')}</div>`;
+    return;
+  }
+
+  grid.innerHTML = rows.map(b => {
+    const { m, d } = parseDate(b.date);
+    const diff = daysUntil(b.date);
+    const age = ageOn(b.date);
+    let when = '';
+    if(diff === 0) when = T('birthday.today');
+    else if(diff === 1) when = T('birthday.tomorrow');
+    else if(diff <= 7) when = T('birthday.soon') + ' · ' + diff + ' ' + T('birthday.days');
+    else when = diff + ' ' + T('birthday.days');
+
+    const cls = diff === 0 ? ' today' : (diff <= 7 ? ' bday-soon' : '');
+    return `<div class="bday-card${cls}">
+      <span class="bday-age">${T('birthday.age')} ${age}</span>
+      <span class="bday-icon">${diff === 0 ? '🎂' : '🎈'}</span>
+      <div class="bday-name">${b.name}</div>
+      <div class="bday-date">${d} ${MONTHS[l][m - 1]}</div>
+      <div class="bday-when">${when}</div>
+    </div>`;
+  }).join('');
+}
+
+function initBirthdayFilters(){
+  $$('#birthdayFilters .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#birthdayFilters .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      bdayFilter = btn.dataset.bfilter;
+      renderBirthdays();
+    });
+  });
+}
+
+/* ============================================================
+   📞 CONTACT
+   ============================================================ */
+function renderContact(){
+  const grid = document.getElementById('contactGrid');
+  if(!grid) return;
+  const l = curLang();
   const items = [
-    { icon:'📱', title:t('contact.phone'), val:CONTACT.phone, href:'tel:+94'+CONTACT.phone.slice(1), copy:CONTACT.phone },
-    { icon:'💬', title:t('contact.whatsapp'), val:CONTACT.whatsapp, href:'https://wa.me/94'+CONTACT.whatsapp.slice(1), copy:CONTACT.whatsapp },
-    { icon:'📧', title:t('contact.email'), val:CONTACT.email, href:'mailto:'+CONTACT.email, copy:CONTACT.email },
-    { icon:'▶️', title:t('contact.youtube'), val:'@sihinakakulu', href:CONTACT.youtube, copy:CONTACT.youtube },
-    { icon:'🎵', title:t('contact.tiktok'), val:'@sihinakakulu', href:CONTACT.tiktok, copy:CONTACT.tiktok },
-    { icon:'📍', title:t('contact.address'), val:LANG === 'en' ? CONTACT.address_en : CONTACT.address_si, href:null, copy:LANG === 'en' ? CONTACT.address_en : CONTACT.address_si }
+    { icon:'📞', title: T('contact.phone'),    value: CONTACT.phone,    href:'tel:' + normalizePhone(CONTACT.phone), copy: CONTACT.phone },
+    { icon:'💬', title: T('contact.whatsapp'), value: CONTACT.whatsapp, href:'https://wa.me/' + normalizePhone(CONTACT.whatsapp).replace('+',''), copy: CONTACT.whatsapp },
+    { icon:'✉️', title: T('contact.email'),    value: CONTACT.email,    href:'mailto:' + CONTACT.email, copy: CONTACT.email },
+    { icon:'▶️', title: T('contact.youtube'),  value:'@sihinakakulu',  href: CONTACT.youtube },
+    { icon:'🎵', title: T('contact.tiktok'),   value:'@sihinakakulu',  href: CONTACT.tiktok },
+    { icon:'📍', title: T('contact.address'),  value: l === 'en' ? CONTACT.address_en : CONTACT.address_si }
   ];
   grid.innerHTML = items.map(it => `
     <div class="contact-card reveal">
       <span class="ci">${it.icon}</span>
-      <h3>${escapeHtml(it.title)}</h3>
-      ${it.href ? `<a href="${it.href}" target="_blank" rel="noopener">${escapeHtml(it.val)}</a>` : `<p>${escapeHtml(it.val)}</p>`}
-      <button type="button" class="btn ghost small" data-copy="${escapeHtml(it.copy)}">${t('contact.copy')}</button>
+      <h3>${it.title}</h3>
+      ${it.href ? `<a href="${it.href}" target="_blank" rel="noopener">${it.value}</a>` : `<p>${it.value}</p>`}
+      ${it.copy ? `<button class="btn ghost small" type="button" data-copy="${it.copy}">${T('contact.copy')}</button>` : ''}
     </div>`).join('');
-  grid.querySelectorAll('[data-copy]').forEach(b => {
-    b.addEventListener('click', () => copyText(b.dataset.copy));
+
+  grid.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); showToast(T('copied')); }
+      catch(e){ showToast(T('copy_fail')); }
+    });
   });
   observeReveals();
 }
 
-/* ---------- Reveal animation ---------- */
-let revealObserver = null;
+/* ============================================================
+   🎵 REVEAL OBSERVER
+   ============================================================ */
+let revealObs = null;
 function observeReveals(){
   if(!('IntersectionObserver' in window)){
-    $$('.reveal').forEach(el => el.classList.add('in'));
+    $$('.reveal').forEach(e => e.classList.add('in'));
     return;
   }
-  if(!revealObserver){
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-  }
-  $$('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
-}
-
-/* ---------- Lightbox ---------- */
-function openLightbox(idx){
-  const items = galleryFilter === 'all' ? GALLERY : GALLERY.filter(g => g.type === galleryFilter);
-  const g = items[idx];
-  if(!g) return;
-  currentLbIndex = idx;
-  const content = $('#lbContent');
-  const cap = $('#lbCaption');
-  if(g.type === 'image'){
-    const cands = mediaCandidates(g.url);
-    content.innerHTML = `<img src="${cands[0]}" alt="${escapeHtml(tr(g,'cap'))}" data-cands="${cands.slice(1).join('|')}" onerror="tryNextImg(this)">`;
-  }else{
-    const emb = ytEmbed(g.url);
-    if(emb) content.innerHTML = `<iframe src="${emb}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
-    else content.innerHTML = `<video src="${encodeURI(g.url)}" controls autoplay playsinline></video>`;
-  }
-  cap.textContent = tr(g,'cap');
-  $('#lbPrev').disabled = idx <= 0;
-  $('#lbNext').disabled = idx >= items.length - 1;
-  $('#lightbox').classList.add('open');
-}
-function closeLightbox(){
-  $('#lightbox').classList.remove('open');
-  $('#lbContent').innerHTML = '';
-  currentLbIndex = -1;
-}
-function lbStep(dir){
-  const items = galleryFilter === 'all' ? GALLERY : GALLERY.filter(g => g.type === galleryFilter);
-  const next = currentLbIndex + dir;
-  if(next >= 0 && next < items.length) openLightbox(next);
-}
-
-/* ---------- Water canvas ---------- */
-function initWaterCanvas(){
-  const c = document.getElementById('waterCanvas');
-  if(!c) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce) return;
-  const ctx = c.getContext('2d');
-  let w, h, dots = [];
-  function resize(){
-    w = c.width = Math.floor(window.innerWidth * Math.min(devicePixelRatio || 1, 2));
-    h = c.height = Math.floor(window.innerHeight * Math.min(devicePixelRatio || 1, 2));
-    c.style.width = window.innerWidth + 'px';
-    c.style.height = window.innerHeight + 'px';
-    dots = Array.from({length: 26}, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      r: 1.5 + Math.random() * 5,
-      vx: (Math.random() - .5) * .15, vy: (Math.random() - .5) * .12,
-      a: .15 + Math.random() * .22
-    }));
-  }
-  function tick(){
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#b51d72';
-    dots.forEach(d => {
-      d.x += d.vx; d.y += d.vy;
-      if(d.x < -20) d.x = w + 20;
-      if(d.x > w + 20) d.x = -20;
-      if(d.y < -20) d.y = h + 20;
-      if(d.y > h + 20) d.y = -20;
-      ctx.globalAlpha = d.a;
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(tick);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  tick();
-}
-
-/* ---------- Rising dots ---------- */
-function initRisingDots(){
-  $$('.rising-dots').forEach(host => {
-    const count = parseInt(host.dataset.dots || '40', 10);
-    const colors = ['#ff8fc8', '#ffd166', '#7ee0a5', '#4fc3f7', '#a06bff'];
-    for(let i = 0; i < count; i++){
-      const d = document.createElement('span');
-      d.className = 'dot';
-      const size = 3 + Math.random() * 7;
-      const left = Math.random() * 100;
-      const dur = 6 + Math.random() * 9;
-      const delay = -Math.random() * dur;
-      const col = colors[Math.floor(Math.random() * colors.length)];
-      d.style.cssText = `width:${size}px;height:${size}px;left:${left}%;background:${col};box-shadow:0 0 ${size*2}px ${col};animation-duration:${dur}s;animation-delay:${delay}s;`;
-      host.appendChild(d);
-    }
-  });
-}
-
-/* ---------- Birthday engine ---------- */
-function _bdayMD(dateStr){
-  const p = String(dateStr).split('-').map(Number);
-  return { y: p[0], m: p[1], d: p[2] };
-}
-function isBirthdayToday(dateStr){
-  const b = _bdayMD(dateStr), now = new Date();
-  return (now.getMonth()+1) === b.m && now.getDate() === b.d;
-}
-function daysUntilBirthday(dateStr){
-  const b = _bdayMD(dateStr), now = new Date();
-  now.setHours(0,0,0,0);
-  let next = new Date(now.getFullYear(), b.m-1, b.d);
-  if(next < now) next = new Date(now.getFullYear()+1, b.m-1, b.d);
-  return Math.round((next - now) / 86400000);
-}
-function ageOnNextBirthday(dateStr){
-  const b = _bdayMD(dateStr), now = new Date();
-  let age = now.getFullYear() - b.y;
-  const thisYear = new Date(now.getFullYear(), b.m-1, b.d);
-  if(thisYear < now) age += 1;
-  return age;
-}
-function _bdayEnrich(){
-  return BIRTHDAYS.map(b => ({
-    ...b,
-    days: daysUntilBirthday(b.date),
-    today: isBirthdayToday(b.date),
-    age: ageOnNextBirthday(b.date)
-  }));
-}
-function _bdayWhenLabel(days){
-  if(days === 0) return t('birthday.today');
-  if(days === 1) return t('birthday.tomorrow');
-  return `${days} ${t('birthday.days')}`;
-}
-function renderTodayBanner(){
-  const wrap = document.getElementById('todayBirthdayWrap');
-  if(!wrap) return;
-  const todays = _bdayEnrich().filter(b => b.today);
-  if(!todays.length){ wrap.innerHTML = ''; return; }
-  const emojis = ['🎉','🎊','🎈','🎂','🌸','⭐','💝','🎁','✨','🎀'];
-  const confetti = Array.from({length: 28}, (_, i) => {
-    const e = emojis[i % emojis.length];
-    const left = Math.random() * 100;
-    const delay = (Math.random() * 6).toFixed(2);
-    const dur = (4 + Math.random() * 4).toFixed(2);
-    const size = (0.9 + Math.random() * 1.2).toFixed(2);
-    return `<span class="confetti" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;font-size:${size}rem">${e}</span>`;
-  }).join('');
-  wrap.innerHTML = `<div class="today-bday-banner" role="status" aria-live="polite">
-    <div class="confetti-layer" aria-hidden="true">${confetti}</div>
-    <h3>🎉 ${t('birthday.wish')} 🎂</h3>
-    <p class="tbb-sub">${LANG==='si' ? 'අද අපේ සමාජයේ දරුවන්ගේ උපන්දිනයයි — සුබ පැතුම්!' : "It's a special day for our society's children — Happy Birthday!"}</p>
-    <div class="tbb-names">${todays.map(b => `<span class="tbb-name">🌸 ${escapeHtml(b.name)}</span>`).join('')}</div>
-  </div>`;
-}
-function _bdayCardHtml(b){
-  const cls = b.today ? 'bday-card today' : (b.days <= 7 ? 'bday-card bday-soon' : 'bday-card');
-  const icon = b.today ? '🎉' : (b.days <= 7 ? '🎈' : '🎂');
-  return `<div class="${cls}">
-    <span class="bday-age">${b.age} 🎈</span>
-    <span class="bday-icon">${icon}</span>
-    <div class="bday-name">${escapeHtml(b.name)}</div>
-    <div class="bday-date">${fmtDate(b.date)}</div>
-    <div class="bday-when">${_bdayWhenLabel(b.days)}</div>
-  </div>`;
-}
-function renderBirthdays(filter){
-  const grid = document.getElementById('birthdayGrid');
-  if(!grid) return;
-  let list = _bdayEnrich();
-  filter = filter || 'upcoming';
-  if(filter === 'today'){
-    const todays = list.filter(b => b.today);
-    if(!todays.length){
-      const upcoming = list.filter(b => b.days > 0 && b.days <= 30).sort((a,b)=>a.days-b.days);
-      grid.innerHTML = `<div class="bday-empty">${t('birthday.none_today')}</div>` +
-        upcoming.map(b => _bdayCardHtml(b)).join('');
-      return;
-    }
-    list = todays;
-  } else if(filter === 'upcoming'){
-    list = list.filter(b => b.days <= 30).sort((a,b) => a.days - b.days);
-    if(!list.length){
-      grid.innerHTML = `<div class="bday-empty">${t('birthday.none_today')}</div>`;
-      return;
-    }
-  } else {
-    list.sort((a,b) => a.days - b.days);
-  }
-  grid.innerHTML = list.map(_bdayCardHtml).join('');
-}
-let _bdayFilter = 'upcoming';
-function initBirthdays(){
-  renderTodayBanner();
-  renderBirthdays(_bdayFilter);
-  const filters = document.getElementById('birthdayFilters');
-  if(filters && !filters.dataset.bound){
-    filters.dataset.bound = '1';
-    filters.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-bfilter]');
-      if(!btn) return;
-      filters.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      _bdayFilter = btn.dataset.bfilter;
-      renderBirthdays(_bdayFilter);
-    });
-  }
-  const countEl = document.querySelector('#birthdays .section-title small');
-  if(countEl) countEl.textContent = `(${BIRTHDAYS.length})`;
-}
-
-/* ---------- AI Chat ---------- */
-function renderBots(){
-  const bar = $('#aiBots');
-  if(!bar) return;
-  bar.innerHTML = BOTS.map(b => `
-    <button class="ai-bot-chip ${b.id === currentBot ? 'active' : ''}" data-bot="${b.id}" type="button">
-      <span class="ic">${b.icon}</span>
-      <span class="nm">${(b.name[LANG] || b.name.si)}</span>
-    </button>`).join('');
-  bar.querySelectorAll('[data-bot]').forEach(btn => {
-    btn.addEventListener('click', () => switchBot(btn.dataset.bot));
-  });
-}
-function renderQuickReplies(){
-  const q = $('#aiQuick');
-  if(!q) return;
-  const items = [
-    { k:'ai.quick.reports', msg_si:'වාර්තා මොනවද?', msg_en:"What reports?", msg_singlish:"Reports monawada?" },
-    { k:'ai.quick.contact', msg_si:'සම්බන්ධතා දෙන්න', msg_en:"Contact info", msg_singlish:"Contact denna" },
-    { k:'ai.quick.committee', msg_si:'කමිටුව කවුද?', msg_en:"Who is the committee?", msg_singlish:"Committee kawuda?" },
-    { k:'ai.quick.donate', msg_si:'ආධාර කරන්නේ කොහොමද?', msg_en:"How to donate?", msg_singlish:"Adara kohomada?" },
-    { k:'ai.quick.whatsapp', msg_si:'WhatsApp ගෲප් එක', msg_en:"WhatsApp group", msg_singlish:"WhatsApp group eka" }
-  ];
-  const mode = detectMode($('#aiInput')?.value || '');
-  q.innerHTML = items.map(it => {
-    const msg = it['msg_' + (mode === 'singlish' ? 'singlish' : (mode === 'si' ? 'si' : 'en'))] || it.msg_en;
-    return `<button type="button" data-msg="${escapeHtml(msg)}">${t(it.k)}</button>`;
-  }).join('');
-  q.querySelectorAll('[data-msg]').forEach(b => b.addEventListener('click', () => {
-    $('#aiInput').value = b.dataset.msg;
-    aiSend();
-  }));
-}
-function aiMsgAdd(text, who){
-  const box = $('#aiMessages');
-  const el = document.createElement('div');
-  el.className = 'ai-msg ' + (who || 'bot');
-  el.innerHTML = escapeHtml(text).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-  box.appendChild(el);
-  box.scrollTop = box.scrollHeight;
-}
-function aiTypingShow(){
-  const box = $('#aiMessages');
-  const el = document.createElement('div');
-  el.className = 'ai-typing';
-  el.id = 'aiTyping';
-  el.innerHTML = '<span></span><span></span><span></span>';
-  box.appendChild(el);
-  box.scrollTop = box.scrollHeight;
-}
-function aiTypingHide(){
-  const el = document.getElementById('aiTyping');
-  if(el) el.remove();
-}
-function aiRespond(userText){
-  const bot = BOTS.find(b => b.id === currentBot) || BOTS[0];
-  if(!userText.trim()) return;
-  aiMsgAdd(userText, 'user');
-  aiTypingShow();
-  setTimeout(() => {
-    aiTypingHide();
-    const mode = detectMode(userText);
-    const intent = detectIntent(userText);
-    const data = aiData();
-    let reply;
-    if(AI_RESPONSES[intent]){
-      reply = (AI_RESPONSES[intent][mode] || AI_RESPONSES[intent].en || AI_RESPONSES[intent].si)(data);
-    } else {
-      reply = (AI_RESPONSES.fallback[mode] || AI_RESPONSES.fallback.en);
-    }
-    // Special bot-specific re-routing
-    if(bot.id === 'reports' && intent === 'fallback') reply = AI_RESPONSES.reports[mode](data);
-    if(bot.id === 'committee' && intent === 'fallback') reply = AI_RESPONSES.committee[mode](data);
-    if(bot.id === 'donate' && intent === 'fallback') reply = AI_RESPONSES.donate[mode](data);
-    aiMsgAdd(reply, 'bot');
-  }, 550);
-}
-function switchBot(id){
-  currentBot = id;
-  renderBots();
-  const bot = BOTS.find(b => b.id === id) || BOTS[0];
-  const mode = detectMode($('#aiInput')?.value || '');
-  const welcomeMode = mode === 'singlish' ? 'singlish' : (mode === 'si' ? 'si' : 'en');
-  aiMsgAdd((bot.welcome[welcomeMode] || bot.welcome.en)(aiData()), 'bot');
-}
-function aiSend(){
-  const inp = $('#aiInput');
-  const v = inp.value;
-  if(!v.trim()) return;
-  inp.value = '';
-  aiRespond(v);
-}
-function initAI(){
-  renderBots();
-  renderQuickReplies();
-  $('#aiFab').addEventListener('click', () => {
-    const chat = $('#aiChat');
-    const isOpen = chat.classList.toggle('open');
-    $('#aiFab').classList.toggle('open', isOpen);
-    if(isOpen && !$('#aiMessages').children.length){
-      switchBot(currentBot);
-    }
-  });
-  $('#aiClose').addEventListener('click', () => {
-    $('#aiChat').classList.remove('open');
-    $('#aiFab').classList.remove('open');
-  });
-  $('#aiSend').addEventListener('click', aiSend);
-  $('#aiInput').addEventListener('keydown', (e) => {
-    if(e.key === 'Enter'){ e.preventDefault(); aiSend(); }
-  });
-}
-
-/* ---------- Notifications ---------- */
-function initNotifications(){
-  const btn = $('#notifBtn');
-  if(!btn) return;
-  if(!('Notification' in window)){ btn.style.display = 'none'; return; }
-  btn.classList.add('show');
-  const update = () => {
-    if(Notification.permission === 'granted'){ btn.classList.add('granted'); btn.classList.remove('denied'); btn.textContent = '🔔'; }
-    else if(Notification.permission === 'denied'){ btn.classList.add('denied'); btn.classList.remove('granted'); btn.textContent = '🔕'; }
-    else { btn.classList.remove('granted','denied'); btn.textContent = '🔔'; }
-  };
-  update();
-  btn.addEventListener('click', async () => {
-    if(Notification.permission === 'default'){
-      try{
-        const p = await Notification.requestPermission();
-        update();
-        if(p === 'granted'){
-          new Notification(t('notif.welcome'), { body: t('notif.tip'), icon: 'logo.png' });
+  if(!revealObs){
+    revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          revealObs.unobserve(en.target);
         }
-      }catch(e){}
-    } else if(Notification.permission === 'granted'){
-      try{ new Notification('🌸 ' + t('brand'), { body: t('notif.test'), icon: 'logo.png' }); }catch(e){}
-    } else {
-      toast(t('notif.denied'));
+      });
+    }, { threshold:.08, rootMargin:'0px 0px -40px 0px' });
+  }
+  $$('.reveal:not(.in)').forEach(el => revealObs.observe(el));
+}
+
+/* ============================================================
+   ✨ RISING DOTS (කොඩි section)
+   ============================================================ */
+function initRisingDots(){
+  const colors = ['#ff6bb5','#ffd166','#7ee0a5','#4fc3f7','#a06bff'];
+  $$('.rising-dots').forEach(layer => {
+    const n = Number(layer.dataset.dots || 40);
+    let html = '';
+    for(let i = 0; i < n; i++){
+      const size  = 4 + Math.random() * 10;
+      const left  = Math.random() * 100;
+      const dur   = 7 + Math.random() * 8;
+      const delay = Math.random() * dur;
+      const c     = colors[(Math.random() * colors.length) | 0];
+      html += `<span class="dot" style="left:${left.toFixed(1)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;background:${c};animation-duration:${dur.toFixed(1)}s;animation-delay:-${delay.toFixed(1)}s"></span>`;
     }
+    layer.innerHTML = html;
   });
 }
 
-/* ---------- Install banner ---------- */
-let deferredPrompt = null;
-function initInstall(){
-  const installBtn = $('#installBtn');
-  const banner = $('#appBanner');
-  const bannerBtn = $('#appBannerBtn');
-  const bannerClose = $('#appBannerClose');
-  const ifInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.classList.add('show');
-    if(!sessionStorage.getItem('sk_banner_hide')){
-      banner.classList.remove('hidden');
-      setTimeout(() => banner.classList.add('show'), 800);
-    }
+/* ============================================================
+   🌊 RIPPLE EFFECT
+   ============================================================ */
+function initRipple(){
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.btn, .icon-btn, .chip, .person-btn');
+    if(!el) return;
+    const r = el.getBoundingClientRect();
+    const span = document.createElement('span');
+    span.className = 'ripple';
+    span.style.left = (e.clientX - r.left) + 'px';
+    span.style.top  = (e.clientY - r.top)  + 'px';
+    el.appendChild(span);
+    setTimeout(() => span.remove(), 700);
   });
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    installBtn.classList.remove('show');
-    banner.classList.remove('show');
-    toast('✅ App installed!');
-  });
-  const doInstall = async () => {
-    if(deferredPrompt){
-      deferredPrompt.prompt();
-      try{ await deferredPrompt.userChoice; }catch(e){}
-      deferredPrompt = null;
-      installBtn.classList.remove('show');
-      banner.classList.remove('show');
-    } else if(ifInstalled){
-      toast('✅ Already installed!');
-    } else {
-      alert(t('app.install.instructions'));
-    }
-  };
-  installBtn.addEventListener('click', doInstall);
-  bannerBtn.addEventListener('click', doInstall);
-  bannerClose.addEventListener('click', () => {
-    banner.classList.remove('show');
-    sessionStorage.setItem('sk_banner_hide', '1');
-  });
-  if(ifInstalled) installBtn.classList.remove('show');
 }
 
-/* ---------- Navigation / scroll ---------- */
-function initNav(){
-  const nav = $('#mainNav');
-  const menuBtn = $('#menuBtn');
-  menuBtn.addEventListener('click', () => {
+/* ============================================================
+   📜 SCROLL UI (progress / backTop / menu)
+   ============================================================ */
+function initScrollUI(){
+  const bar = document.getElementById('progress');
+  const top = document.getElementById('backTop');
+
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const p = max > 0 ? (h.scrollTop / max) : 0;
+    if(bar) bar.style.width = (p * 100).toFixed(1) + '%';
+    if(top) top.classList.toggle('show', h.scrollTop > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  top?.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.getElementById('mainNav');
+  menuBtn?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.textContent = open ? '✕' : '☰';
   });
-  nav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      if(window.innerWidth <= 820){
-        nav.classList.remove('open');
-        menuBtn.textContent = '☰';
-        menuBtn.setAttribute('aria-expanded','false');
-      }
-    });
-  });
-  // Scroll spy + progress
-  const progress = $('#progress');
-  const backTop = $('#backTop');
-  window.addEventListener('scroll', () => {
-    const st = window.scrollY || document.documentElement.scrollTop;
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? (st / h) * 100 : 0;
-    progress.style.width = pct + '%';
-    backTop.classList.toggle('show', st > 400);
-    // active link
-    const sections = $$('main section[id]');
-    let cur = 'home';
-    sections.forEach(s => {
-      const rect = s.getBoundingClientRect();
-      if(rect.top <= 120 && rect.bottom > 120) cur = s.id;
-    });
-    nav.querySelectorAll('a').forEach(a => {
-      const href = a.getAttribute('href') || '';
-      a.classList.toggle('active', href === '#' + cur);
-    });
-  }, { passive: true });
-  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn?.setAttribute('aria-expanded','false');
+    if(menuBtn) menuBtn.textContent = '☰';
+  }));
 }
 
-/* ---------- Song audio ---------- */
-function initSongAudio(){
-  const audio = document.getElementById('themeSong');
-  const wrap = document.getElementById('songAudioWrap');
-  if(!audio || !wrap) return;
-  audio.addEventListener('error', () => wrap.classList.add('error'), true);
-  audio.querySelectorAll('source').forEach(s => {
-    s.addEventListener('error', () => wrap.classList.add('error'));
+/* ============================================================
+   🎨 THEME
+   ============================================================ */
+function initTheme(){
+  const root = document.documentElement;
+  try{
+    const saved = localStorage.getItem('sk_theme');
+    if(saved) root.dataset.theme = saved;
+  }catch(e){}
+
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try{ localStorage.setItem('sk_theme', next); }catch(e){}
+    const meta = document.getElementById('themeColor');
+    if(meta) meta.setAttribute('content', next === 'dark' ? '#141019' : '#7b155d');
   });
-  const last = audio.querySelectorAll('source');
-  if(last.length){
-    last[last.length - 1].addEventListener('error', () => wrap.classList.add('error'));
+
+  /* double click → custom theme modal */
+  const modal = document.getElementById('skThemeModal');
+  themeBtn?.addEventListener('dblclick', () => modal?.classList.add('show'));
+  modal?.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('show'); });
+
+  document.getElementById('skCApply')?.addEventListener('click', () => {
+    root.style.setProperty('--accent',  document.getElementById('skC-accent').value);
+    root.style.setProperty('--heading', document.getElementById('skC-heading').value);
+    root.style.setProperty('--paper',   document.getElementById('skC-paper').value);
+    root.style.setProperty('--sel-bg',  document.getElementById('skC-sel').value);
+    modal?.classList.remove('show');
+    showToast('🎨 Theme applied');
+  });
+  document.getElementById('skCReset')?.addEventListener('click', () => {
+    ['--accent','--heading','--paper','--sel-bg'].forEach(v => root.style.removeProperty(v));
+    modal?.classList.remove('show');
+    showToast('↩️ Theme reset');
+  });
+}
+
+/* ============================================================
+   🌐 LANGUAGE
+   ============================================================ */
+function applyLang(lang){
+  document.documentElement.dataset.lang = lang;
+  document.documentElement.lang = lang;
+
+  $$('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const val = I18N[lang] && I18N[lang][key];
+    if(val) el.textContent = val;
+  });
+  $$('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    const val = I18N[lang] && I18N[lang][key];
+    if(val) el.setAttribute('placeholder', val);
+  });
+
+  const lb = document.getElementById('langBtn');
+  if(lb) lb.textContent = lang === 'si' ? 'EN' : 'සිං';
+
+  const title = I18N[lang] && I18N[lang]['brand'];
+  if(title) document.title = title;
+
+  renderAll();
+  try{ localStorage.setItem('sk_lang', lang); }catch(e){}
+}
+
+function initLang(){
+  const btn = document.getElementById('langBtn');
+  btn?.addEventListener('click', () => {
+    applyLang(curLang() === 'si' ? 'en' : 'si');
+  });
+  let saved = 'si';
+  try{ saved = localStorage.getItem('sk_lang') || 'si'; }catch(e){}
+  applyLang(saved);
+}
+
+/* ============================================================
+   🤖 AI CHAT
+   ============================================================ */
+const AI_BOTS = [
+  { id:'site',  ic:'🤖', si:'සහායක', en:'Helper' },
+  { id:'study', ic:'📚', si:'අධ්‍යාපන', en:'Study' },
+  { id:'fun',   ic:'🎉', si:'විනෝද', en:'Fun' }
+];
+let aiBot = 'site';
+
+function aiReply(q){
+  const s = (q || '').toLowerCase();
+  const l = curLang();
+  const has = (...ws) => ws.some(w => s.includes(w));
+
+  if(has('report','වාර්තා','pdf','ලේඛන')){
+    return l === 'en'
+      ? '📅 Go to the Reports section — you can search and download PDF files there.'
+      : '📅 වාර්තා කොටසට ගිහින් 🔍 සොයන්න සහ PDF බාගන්න පුළුවන්.';
+  }
+  if(has('contact','සම්බන්ධ','phone','දුරකථන','whatsapp','වට්ස්ඇප්')){
+    return l === 'en'
+      ? `📞 Phone: ${CONTACT.phone}\n💬 WhatsApp: ${CONTACT.whatsapp}\n✉️ Email: ${CONTACT.email}`
+      : `📞 දුරකථනය: ${CONTACT.phone}\n💬 WhatsApp: ${CONTACT.whatsapp}\n✉️ විද්‍යුත් තැපෑල: ${CONTACT.email}`;
+  }
+  if(has('committee','කමිටු','සභාපති','secretary','ලේඛිකා')){
+    return l === 'en'
+      ? '👥 The Committee section shows all members, roles, and call/WhatsApp buttons.'
+      : '👥 කමිටුව කොටසේ සියලුම සාමාජිකයන්, තනතුරු සහ 📞/💬 බොත්තම් තියෙනවා.';
+  }
+  if(has('donate','ආධාර','උදව්','help')){
+    return l === 'en'
+      ? '❤️ You can support us via the Donate section — WhatsApp 071 334 3803.'
+      : '❤️ ආධාර කොටසෙන් අපට උදව් කරන්න පුළුවන් — WhatsApp 071 334 3803.';
+  }
+  if(has('gallery','ගැලරි','photo','ඡායාරූප','video','වීඩියෝ')){
+    return l === 'en'
+      ? '🖼️ The Gallery has photos and videos — click an item to enlarge.'
+      : '🖼️ ගැලරියේ ඡායාරූප සහ වීඩියෝ තියෙනවා — ක්ලික් කර විශාල කර බලන්න.';
+  }
+  if(has('birthday','උපන්දින','උපන්')){
+    return l === 'en'
+      ? '🎂 Check the Birthdays section — upcoming birthdays and today\'s banner are shown.'
+      : '🎂 උපන්දින කොටසේ ඉදිරි උපන්දින සහ අද දිනයේ උපන් අය පෙන්නනවා.';
+  }
+  if(has('song','ගීත','music')){
+    return l === 'en'
+      ? '🎵 The theme song is in the Song section — press Play.'
+      : '🎵 අපේ තේමා ගීතය ගීත කොටසේ තියෙනවා — Play ඔබන්න.';
+  }
+  if(has('hi','hello','හෙලෝ','ආයුබෝ')){
+    return l === 'en'
+      ? '👋 Hello! I\'m Sihina Kakulu AI. Ask about reports, contact, committee, donate, gallery…'
+      : '👋 ආයුබෝවන්! මම සිහින කැකුළු AI. වාර්තා, සම්බන්ධතා, කමිටුව, ආධාර ගැන අහන්න…';
+  }
+  return l === 'en'
+    ? '🤖 I can help with: reports, contact, committee, donate, gallery, birthdays, song.'
+    : '🤖 මට උදව් කරන්න පුළුවන්: වාර්තා, සම්බන්ධතා, කමිටුව, ආධාර, ගැලරිය, උපන්දින, ගීතය.';
+}
+
+function aiAppend(text, who){
+  const box = document.getElementById('aiMessages');
+  if(!box) return;
+  const div = document.createElement('div');
+  div.className = 'ai-msg ' + (who === 'user' ? 'user' : 'bot');
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function aiTyping(on){
+  const box = document.getElementById('aiMessages');
+  if(!box) return;
+  const old = box.querySelector('.ai-typing');
+  if(old) old.remove();
+  if(on){
+    const div = document.createElement('div');
+    div.className = 'ai-typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
   }
 }
 
-/* ---------- General click ripple ---------- */
-function initRipple(){
-  document.addEventListener('click', (e) => {
-    const target = e.target.closest('.btn, .icon-btn, .chip');
-    if(!target) return;
-    const r = target.getBoundingClientRect();
-    const s = document.createElement('span');
-    s.className = 'ripple';
-    s.style.left = (e.clientX - r.left) + 'px';
-    s.style.top = (e.clientY - r.top) + 'px';
-    target.appendChild(s);
-    setTimeout(() => s.remove(), 700);
-  });
+function aiSend(){
+  const input = document.getElementById('aiInput');
+  if(!input) return;
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  aiAppend(text, 'user');
+  aiTyping(true);
+  setTimeout(() => {
+    aiTyping(false);
+    aiAppend(aiReply(text), 'bot');
+  }, 600);
 }
 
-/* ---------- Theme modal wiring ---------- */
-function initThemeModal(){
-  $('#themeBtn').addEventListener('click', openThemeModal);
-  $('#skThemeModal').addEventListener('click', (e) => {
-    if(e.target.id === 'skThemeModal') closeThemeModal();
-  });
-  $('#skCApply').addEventListener('click', () => {
-    const custom = {
-      accent: $('#skC-accent').value,
-      heading: $('#skC-heading').value,
-      paper: $('#skC-paper').value,
-      selBg: $('#skC-sel').value
-    };
-    localStorage.setItem('sk_custom', JSON.stringify(custom));
-    applyCustomColors();
-    closeThemeModal();
-    toast('🎨 Theme applied!');
-  });
-  $('#skCReset').addEventListener('click', () => {
-    localStorage.removeItem('sk_custom');
-    const root = document.documentElement.style;
-    root.removeProperty('--accent');
-    root.removeProperty('--heading');
-    root.removeProperty('--paper');
-    root.removeProperty('--sel-bg');
-    closeThemeModal();
-    toast('🎨 Theme reset!');
-  });
-}
-
-/* ---------- Language button ---------- */
-function initLangButton(){
-  $('#langBtn').addEventListener('click', () => {
-    setLang(LANG === 'si' ? 'en' : 'si');
-  });
-}
-
-/* ---------- Reports / Gallery filters ---------- */
-function initFilters(){
-  const s = $('#reportSearch');
-  const sort = $('#reportSort');
-  if(s){
-    s.addEventListener('input', () => { reportQuery = s.value; renderReports(); });
-  }
-  if(sort){
-    sort.addEventListener('change', () => { reportSort = sort.value; renderReports(); });
-  }
-  const gf = $('#galleryFilters');
-  if(gf){
-    gf.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-filter]');
-      if(!b) return;
-      gf.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+function renderAiBots(){
+  const wrap = document.getElementById('aiBots');
+  if(!wrap) return;
+  const l = curLang();
+  wrap.innerHTML = AI_BOTS.map(b => `
+    <button class="ai-bot-chip ${b.id === aiBot ? 'active' : ''}" type="button" data-bot="${b.id}">
+      <span class="ic">${b.ic}</span>
+      <span class="nm">${l === 'en' ? b.en : b.si}</span>
+    </button>`).join('');
+  wrap.querySelectorAll('.ai-bot-chip').forEach(b => {
+    b.addEventListener('click', () => {
+      aiBot = b.dataset.bot;
+      wrap.querySelectorAll('.ai-bot-chip').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
-      galleryFilter = b.dataset.filter;
-      renderGallery();
+      aiAppend(curLang() === 'en' ? 'Switched bot.' : 'බොට් වෙනස් කළා.', 'bot');
     });
-  }
-}
-
-/* ---------- Lightbox ---------- */
-function initLightbox(){
-  const grid = $('#galleryGrid');
-  if(grid){
-    grid.addEventListener('click', (e) => {
-      const fig = e.target.closest('.gitem');
-      if(!fig) return;
-      const idx = parseInt(fig.dataset.idx, 10);
-      if(!isNaN(idx)) openLightbox(idx);
-    });
-  }
-  $('#lbClose').addEventListener('click', closeLightbox);
-  $('#lbPrev').addEventListener('click', () => lbStep(-1));
-  $('#lbNext').addEventListener('click', () => lbStep(1));
-  $('#lightbox').addEventListener('click', (e) => {
-    if(e.target.id === 'lightbox') closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    if(!$('#lightbox').classList.contains('open')) return;
-    if(e.key === 'Escape') closeLightbox();
-    if(e.key === 'ArrowLeft') lbStep(-1);
-    if(e.key === 'ArrowRight') lbStep(1);
   });
 }
 
-/* ---------- Init ---------- */
-document.addEventListener('DOMContentLoaded', () => {
-  // Theme & lang first
-  applyTheme(localStorage.getItem('sk_theme') || 'light');
-  applyCustomColors();
-  setLang(LANG, false);
+function renderAiQuick(){
+  const wrap = document.getElementById('aiQuick');
+  if(!wrap) return;
+  const keys = ['ai.quick.reports','ai.quick.contact','ai.quick.committee','ai.quick.donate','ai.quick.gallery','ai.quick.whatsapp'];
+  wrap.innerHTML = keys.map(k => `<button type="button" data-q="${T(k)}">${T(k)}</button>`).join('');
+  wrap.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      const input = document.getElementById('aiInput');
+      if(input){ input.value = b.dataset.q; input.focus(); }
+      aiSend();
+    });
+  });
+}
 
-  // Set founded date
-  const fd = $('#foundedDate');
-  if(fd) fd.textContent = fmtDate(FOUNDED_DATE);
+function initAi(){
+  const fab = document.getElementById('aiFab');
+  const chat = document.getElementById('aiChat');
+  const close = document.getElementById('aiClose');
+  const send = document.getElementById('aiSend');
+  const input = document.getElementById('aiInput');
+  const title = document.getElementById('aiTitle');
 
-  // Set form iframe src
-  const gf = $('#gformFrame');
-  if(gf) gf.src = FORM_URL + '?embedded=true';
-  const fo = $('#formOpen');
-  if(fo) fo.href = FORM_URL;
+  fab?.addEventListener('click', () => {
+    const open = chat.classList.toggle('open');
+    fab.classList.toggle('open', open);
+    if(open && title) title.textContent = T('ai.title');
+    if(open && !chat.dataset.greeted){
+      chat.dataset.greeted = '1';
+      aiAppend(curLang() === 'en'
+        ? '👋 Hello! I\'m Sihina Kakulu AI. How can I help?'
+        : '👋 ආයුබෝවන්! මම සිහින කැකුළු AI. කොහොමද උදව් කරන්නේ?', 'bot');
+    }
+  });
+  close?.addEventListener('click', () => {
+    chat?.classList.remove('open');
+    fab?.classList.remove('open');
+  });
+  send?.addEventListener('click', aiSend);
+  input?.addEventListener('keydown', (e) => { if(e.key === 'Enter') aiSend(); });
 
-  // Render sections
+  renderAiBots();
+  renderAiQuick();
+}
+
+/* ============================================================
+   📝 FORM
+   ============================================================ */
+function initForm(){
+  const frame = document.getElementById('gformFrame');
+  const open = document.getElementById('formOpen');
+  if(frame) frame.src = FORM_URL + '?embedded=true';
+  if(open) open.href = FORM_URL;
+}
+
+/* ============================================================
+   🔔 NOTIFICATIONS (optional)
+   ============================================================ */
+function initNotifications(){
+  const btn = document.getElementById('notifBtn');
+  if(!btn || !('Notification' in window)) return;
+  btn.classList.add('show');
+  const sync = () => {
+    btn.classList.toggle('granted', Notification.permission === 'granted');
+    btn.classList.toggle('denied', Notification.permission === 'denied');
+  };
+  sync();
+  btn.addEventListener('click', async () => {
+    if(Notification.permission === 'default'){
+      const p = await Notification.requestPermission();
+      sync();
+      if(p === 'granted'){
+        try{ new Notification('සිහින කැකුළු 🌸', { body: T('notif.welcome') }); }catch(e){}
+      }
+    } else {
+      showToast(T('notif.test'));
+    }
+  });
+}
+
+/* ============================================================
+   🔄 RENDER ALL
+   ============================================================ */
+function renderAll(){
   renderStats();
+  renderCommittee();
   renderReports();
   renderGallery();
-  renderCommittee();
-  renderContacts();
-  initBirthdays();
+  renderBirthdays();
+  renderContact();
+  renderAiBots();
+  renderAiQuick();
 
-  // UI
-  initNav();
-  initLightbox();
-  initFilters();
-  initAI();
-  initNotifications();
-  initInstall();
-  initSongAudio();
-  initWaterCanvas();
+  const fd = document.getElementById('foundedDate');
+  if(fd){
+    const d = new Date(FOUNDED_DATE);
+    fd.textContent = d.getDate() + ' ' + MONTHS[curLang()][d.getMonth()] + ' ' + d.getFullYear();
+  }
+  observeReveals();
+}
+
+/* ============================================================
+   🚀 INIT
+   ============================================================ */
+function initAll(){
+  initScrollUI();
+  initTheme();
   initRisingDots();
   initRipple();
-  initThemeModal();
-  initLangButton();
+  initLightbox();
+  initBirthdayFilters();
+  initForm();
+  initAi();
+  initNotifications();
 
-  // Observe reveals
-  observeReveals();
+  /* reports controls */
+  const search = document.getElementById('reportSearch');
+  search?.addEventListener('input', () => {
+    reportState.q = search.value;
+    renderReports();
+  });
+  const sort = document.getElementById('reportSort');
+  sort?.addEventListener('change', () => {
+    reportState.sort = sort.value;
+    renderReports();
+  });
 
-  // Re-render quick replies when AI input changes language intent
-  const aiIn = $('#aiInput');
-  if(aiIn){
-    aiIn.addEventListener('input', () => {
-      renderQuickReplies();
+  /* gallery controls */
+  $$('#galleryFilters .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('#galleryFilters .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      galleryState = btn.dataset.filter;
+      renderGallery();
     });
-  }
+  });
 
-  // Service worker (optional)
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
-});
-</script>
-<script>
+  /* language (calls renderAll) */
+  initLang();
+
+  /* in case language init didn't render */
+  if(!document.querySelector('#statsGrid .stat')) renderAll();
+}
+
+document.addEventListener('DOMContentLoaded', initAll);
+if(document.readyState !== 'loading') initAll();
+
 /* ============================================================
-   💧 SMOOTH WATER LOADER — බිංදු යටට වැටෙනවා
+   🎅 SANTA SLEIGH + වර්ණවත් වතුර බිංදු (JS)
    ============================================================ */
-(function () {
-  'use strict';
-
-  const loader = document.getElementById('skLoader');
-  const canvas = document.getElementById('skLoaderCanvas');
-  if (!loader || !canvas) return;
-
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  let W = 0, H = 0, DPR = 1;
-  let drops = [];
-  let ripples = [];
-  let sparkles = [];
-  let rafId = null;
-  let lastTs = 0;
-  let running = true;
-  const startTime = performance.now();
-
-  const rand = (a, b) => a + Math.random() * (b - a);
-
-  /* ---------- Resize ---------- */
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width  = Math.round(W * DPR);
-    canvas.height = Math.round(H * DPR);
-    canvas.style.width  = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    init();
-  }
-
-  /* ---------- Init ---------- */
-  function init() {
-    const dropCount = Math.max(50, Math.min(130, Math.round((W * H) / 12000)));
-    drops = [];
-    for (let i = 0; i < dropCount; i++) drops.push(makeDrop(true));
-
-    ripples = [];
-
-    sparkles = [];
-    const sparkleCount = Math.max(25, Math.min(70, Math.round((W * H) / 25000)));
-    for (let i = 0; i < sparkleCount; i++) sparkles.push(makeSparkle());
-  }
-
-  /* ---------- Drop (සෘජුවම යටට වැටේ) ---------- */
-  function makeDrop(initial) {
-    const big = Math.random() < 0.25;
-    const r = big ? rand(3.5, 7) : rand(1.6, 3.6);
-    return {
-      x: rand(10, W - 10),
-      y: initial ? rand(-H, H) : rand(-60, -r * 2),
-      r: r,
-      stretch: big ? rand(1.7, 2.4) : rand(1.4, 1.9), // යටට දිග
-      vy: big ? rand(200, 340) : rand(150, 280),       // යටට වේගය
-      a: big ? rand(0.55, 0.9) : rand(0.35, 0.7)
-    };
-  }
-
-  function makeSparkle() {
-    return {
-      x: rand(0, W),
-      y: rand(0, H),
-      r: rand(0.6, 2),
-      phase: rand(0, Math.PI * 2),
-      speed: rand(1.2, 3),
-      a: rand(0.35, 0.95)
-    };
-  }
-
-  /* ---------- Draw drop (glass, straight down) ---------- */
-  function drawDrop(d) {
-    const rx = d.r;
-    const ry = d.r * d.stretch;
-
-    ctx.save();
-    ctx.translate(d.x, d.y);
-    /* rotation නැත — සෘජුවම යටට */
-
-    /* glow */
-    if (d.r > 3.5) {
-      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, ry * 1.7);
-      glow.addColorStop(0, `rgba(150,220,255,${d.a * 0.32})`);
-      glow.addColorStop(0.5, `rgba(120,200,255,${d.a * 0.12})`);
-      glow.addColorStop(1, 'rgba(120,200,255,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(0, 0, ry * 1.7, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    /* glass body */
-    const body = ctx.createLinearGradient(0, -ry, 0, ry);
-    body.addColorStop(0,   `rgba(240,252,255,${d.a * 0.95})`);
-    body.addColorStop(0.35,`rgba(170,225,255,${d.a * 0.9})`);
-    body.addColorStop(0.7, `rgba(90,175,235,${d.a * 0.85})`);
-    body.addColorStop(1,   `rgba(35,110,180,${d.a})`);
-
-    ctx.beginPath();
-    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = body;
-    ctx.fill();
-
-    /* edge stroke */
-    ctx.strokeStyle = `rgba(210,245,255,${d.a * 0.55})`;
-    ctx.lineWidth = 0.7;
-    ctx.stroke();
-
-    /* main highlight (top-left) */
-    const hx = -rx * 0.35;
-    const hy = -ry * 0.42;
-    const hr = Math.max(0.6, rx * 0.3);
-    ctx.beginPath();
-    ctx.arc(hx, hy, hr, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${d.a * 0.95})`;
-    ctx.fill();
-
-    /* secondary highlight (bottom-right) */
-    ctx.beginPath();
-    ctx.arc(rx * 0.28, ry * 0.32, Math.max(0.4, rx * 0.15), 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${d.a * 0.55})`;
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  /* ---------- Ripple ---------- */
-  function drawRipple(r) {
-    const p = r.life / r.dur;
-    const radius = r.maxR * (0.2 + p * 0.98);
-    const alpha = r.a * (1 - p);
-    if (alpha <= 0) return;
-    ctx.beginPath();
-    ctx.ellipse(r.x, r.y, radius, radius * 0.3, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(170,225,255,${alpha})`;
-    ctx.lineWidth = 1.3;
-    ctx.stroke();
-  }
-
-  /* ---------- Loop ---------- */
-  function loop(ts) {
-    if (!running) return;
-    if (!lastTs) lastTs = ts;
-
-    let dt = (ts - lastTs) / 1000;
-    lastTs = ts;
-    if (dt > 0.05) dt = 0.05;
-
-    const t = ts / 1000;
-
-    ctx.clearRect(0, 0, W, H);
-
-    /* 1) Sparkles */
-    for (let i = 0; i < sparkles.length; i++) {
-      const s = sparkles[i];
-      const twinkle = (Math.sin(t * s.speed + s.phase) + 1) / 2;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${s.a * twinkle})`;
-      ctx.fill();
-
-      if (s.r > 1.3) {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(180,230,255,${s.a * twinkle * 0.18})`;
-        ctx.fill();
-      }
-    }
-
-    /* 2) Ripples */
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const r = ripples[i];
-      r.life += dt;
-      if (r.life >= r.dur) { ripples.splice(i, 1); continue; }
-      drawRipple(r);
-    }
-
-    /* 3) Drops — යටට වැටෙනවා */
-    for (let i = 0; i < drops.length; i++) {
-      const d = drops[i];
-      d.y += d.vy * dt;   // යටට
-
-      if (d.y - d.r * d.stretch > H) {
-        if (Math.random() < 0.85 && ripples.length < 50) {
-          ripples.push({
-            x: d.x,
-            y: H - 4,
-            maxR: rand(14, 44),
-            a: rand(0.55, 0.95),
-            life: 0,
-            dur: rand(0.6, 1.2)
-          });
-        }
-        drops[i] = makeDrop(false);
-        continue;
-      }
-
-      drawDrop(d);
-    }
-
-    rafId = requestAnimationFrame(loop);
-  }
-
-  /* ---------- Finish ---------- */
-  function finish() {
-    const elapsed = performance.now() - startTime;
-    const minShow = 2200;
-    const wait = Math.max(0, minShow - elapsed);
-
-    setTimeout(function () {
-      loader.classList.add('fade-out');
-      setTimeout(function () {
-        running = false;
-        if (rafId) cancelAnimationFrame(rafId);
-        loader.remove();
-      }, 950);
-    }, wait);
-  }
-
-  /* ---------- Events ---------- */
-  let rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(resize, 150);
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      running = false;
-      if (rafId) cancelAnimationFrame(rafId);
-    } else if (loader.parentNode) {
-      running = true;
-      lastTs = 0;
-      rafId = requestAnimationFrame(loop);
-    }
-  });
-
-  /* ---------- Start ---------- */
-  resize();
-  rafId = requestAnimationFrame(loop);
-
-  if (document.readyState === 'complete') finish();
-  else window.addEventListener('load', finish);
-})();
-</script>
-<!-- 💧 වතුර බිංදු යටට වැටෙන animation -->
-<script>
-(function () {
-  'use strict';
-
-  const canvas = document.getElementById('waterCanvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  let W = 0, H = 0, DPR = 1;
-  let drops = [];
-  let ripples = [];
-  let rafId = null;
-  let lastTs = 0;
-  let running = false;
-  let palette = {};
-
-  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reduceMotion = mqReduce.matches;
-
-  const rand = (a, b) => a + Math.random() * (b - a);
-
-  /* ---------- Theme palette ---------- */
-  function getPalette() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    return dark
-      ? {
-          top:    [230, 248, 255],
-          mid:    [160, 215, 255],
-          bottom: [80, 165, 235],
-          glow:   [150, 210, 255],
-          ripple: [170, 225, 255],
-          shine:  [255, 255, 255]
-        }
-      : {
-          top:    [200, 235, 255],
-          mid:    [90, 175, 240],
-          bottom: [30, 105, 180],
-          glow:   [110, 185, 245],
-          ripple: [80, 155, 220],
-          shine:  [255, 255, 255]
-        };
-  }
-
-  /* ---------- Resize ---------- */
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-
-    canvas.width  = Math.round(W * DPR);
-    canvas.height = Math.round(H * DPR);
-    canvas.style.width  = W + 'px';
-    canvas.style.height = H + 'px';
-    canvas.style.display = 'block';
-
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-    palette = getPalette();
-    buildDrops();
-    ripples.length = 0;
-
-    if (reduceMotion) drawStatic();
-  }
-
-  /* ---------- Build round drops (fall straight down) ---------- */
-  function buildDrops() {
-    const density = W < 600 ? 8000 : 6500;
-    const count = Math.max(70, Math.min(220, Math.round((W * H) / density)));
-    drops = new Array(count);
-    for (let i = 0; i < count; i++) drops[i] = makeDrop(true);
-  }
-
-  function makeDrop(initial) {
-    const big = Math.random() < 0.22;
-    const r = big ? rand(3, 6) : rand(1.4, 3.2);
-    return {
-      x: rand(10, W - 10),
-      y: initial ? rand(-H, H) : rand(-60, -r * 3),
-      r: r,
-      stretch: big ? rand(1.7, 2.4) : rand(1.3, 1.9),
-      vy: big ? rand(220, 380) : rand(170, 320),   /* යටට වේගය */
-      a: big ? rand(0.55, 0.9) : rand(0.35, 0.75),
-      big: big
-    };
-  }
-
-  /* ---------- Draw a glass drop ---------- */
-  function drawDrop(d) {
-    const rx = d.r;
-    const ry = d.r * d.stretch;
-
-    ctx.save();
-    ctx.translate(d.x, d.y);
-
-    /* Outer glow for big drops */
-    if (d.big) {
-      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, ry * 1.8);
-      glow.addColorStop(0, `rgba(${palette.glow[0]},${palette.glow[1]},${palette.glow[2]},${d.a * 0.32})`);
-      glow.addColorStop(0.5, `rgba(${palette.glow[0]},${palette.glow[1]},${palette.glow[2]},${d.a * 0.12})`);
-      glow.addColorStop(1, `rgba(${palette.glow[0]},${palette.glow[1]},${palette.glow[2]},0)`);
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(0, 0, ry * 1.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    /* Glass body */
-    const body = ctx.createLinearGradient(0, -ry, 0, ry);
-    body.addColorStop(0,    `rgba(${palette.top[0]},${palette.top[1]},${palette.top[2]},${d.a * 0.95})`);
-    body.addColorStop(0.35, `rgba(${palette.top[0]},${palette.top[1]},${palette.top[2]},${d.a * 0.88})`);
-    body.addColorStop(0.7,  `rgba(${palette.mid[0]},${palette.mid[1]},${palette.mid[2]},${d.a * 0.85})`);
-    body.addColorStop(1,    `rgba(${palette.bottom[0]},${palette.bottom[1]},${palette.bottom[2]},${d.a})`);
-
-    ctx.beginPath();
-    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = body;
-    ctx.fill();
-
-    /* Edge */
-    ctx.strokeStyle = `rgba(${palette.top[0]},${palette.top[1]},${palette.top[2]},${d.a * 0.55})`;
-    ctx.lineWidth = 0.7;
-    ctx.stroke();
-
-    /* Highlight 1 (top-left) */
-    const hx = -rx * 0.35;
-    const hy = -ry * 0.42;
-    const hr = Math.max(0.6, rx * 0.3);
-    ctx.beginPath();
-    ctx.arc(hx, hy, hr, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${palette.shine[0]},${palette.shine[1]},${palette.shine[2]},${d.a * 0.95})`;
-    ctx.fill();
-
-    /* Highlight 2 (bottom-right) */
-    ctx.beginPath();
-    ctx.arc(rx * 0.28, ry * 0.32, Math.max(0.4, rx * 0.15), 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${palette.shine[0]},${palette.shine[1]},${palette.shine[2]},${d.a * 0.55})`;
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  /* ---------- Ripple ---------- */
-  function drawRipple(r) {
-    const p = r.life / r.dur;
-    const radius = r.maxR * (0.2 + p * 0.98);
-    const alpha = r.a * (1 - p);
-    if (alpha <= 0) return;
-
-    ctx.beginPath();
-    ctx.ellipse(r.x, r.y, radius, radius * 0.3, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(${palette.ripple[0]},${palette.ripple[1]},${palette.ripple[2]},${alpha})`;
-    ctx.lineWidth = 1.3;
-    ctx.stroke();
-  }
-
-  /* ---------- Main loop ---------- */
-  function loop(ts) {
-    if (!running) return;
-    if (!lastTs) lastTs = ts;
-
-    let dt = (ts - lastTs) / 1000;
-    lastTs = ts;
-    if (dt > 0.05) dt = 0.05;
-
-    ctx.clearRect(0, 0, W, H);
-
-    /* Ripples */
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const r = ripples[i];
-      r.life += dt;
-      if (r.life >= r.dur) { ripples.splice(i, 1); continue; }
-      drawRipple(r);
-    }
-
-    /* Drops — straight down */
-    for (let i = 0; i < drops.length; i++) {
-      const d = drops[i];
-      d.y += d.vy * dt;
-
-      if (d.y - d.r * d.stretch > H) {
-        if (Math.random() < 0.8 && ripples.length < 50) {
-          ripples.push({
-            x: d.x,
-            y: H - 4,
-            maxR: rand(14, 44),
-            a: rand(0.5, 0.9),
-            life: 0,
-            dur: rand(0.6, 1.2)
-          });
-        }
-        drops[i] = makeDrop(false);
-        continue;
-      }
-
-      drawDrop(d);
-    }
-
-    rafId = requestAnimationFrame(loop);
-  }
-
-  /* ---------- Static (reduced motion) ---------- */
-  function drawStatic() {
-    ctx.clearRect(0, 0, W, H);
-    for (let i = 0; i < drops.length; i++) {
-      const d = drops[i];
-      d.x = rand(10, W - 10);
-      d.y = rand(0, H);
-      drawDrop(d);
-    }
-  }
-
-  function start() {
-    if (reduceMotion) { drawStatic(); return; }
-    if (running) return;
-    running = true;
-    lastTs = 0;
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function stop() {
-    running = false;
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = null;
-  }
-
-  /* ---------- Events ---------- */
-  let rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () {
-      resize();
-      if (reduceMotion) drawStatic();
-    }, 160);
-  });
-
-  window.addEventListener('orientationchange', function () {
-    setTimeout(resize, 250);
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stop();
-    else if (!reduceMotion) start();
-  });
-
-  try {
-    new MutationObserver(function () {
-      palette = getPalette();
-      if (reduceMotion) drawStatic();
-    }).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme']
-    });
-  } catch (e) {}
-
-  if (mqReduce.addEventListener) {
-    mqReduce.addEventListener('change', function (e) {
-      reduceMotion = e.matches;
-      if (reduceMotion) { stop(); drawStatic(); }
-      else { palette = getPalette(); start(); }
-    });
-  }
-
-  /* ---------- Init ---------- */
-  resize();
-  start();
-})();
-</script>
-<script>
-/* ============================================================
-   📲 PWA INSTALL HANDLER — App එකක් ලෙස install
-   ============================================================ */
-(function () {
-  'use strict';
-
-  /* ---------- Service Worker register ---------- */
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js')
-        .then(function (reg) {
-          console.log('✅ Service Worker registered:', reg.scope);
-        })
-        .catch(function (err) {
-          console.warn('⚠️ Service Worker failed:', err);
-        });
-    });
-  }
-
-  /* ---------- Install prompt ---------- */
-  let deferredPrompt = null;
-  const installBtn = document.getElementById('installBtn');
-  const appBanner = document.getElementById('appBanner');
-  const appBannerBtn = document.getElementById('appBannerBtn');
-  const appBannerClose = document.getElementById('appBannerClose');
-
-  /* Catch the install event */
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-
-    if (installBtn) {
-      installBtn.style.display = 'inline-flex';
-      installBtn.classList.add('show');
-    }
-
-    /* Show banner after 4 seconds */
-    if (appBanner && !sessionStorage.getItem('appBannerClosed')) {
-      setTimeout(function () {
-        appBanner.classList.add('show');
-      }, 4000);
-    }
-  });
-
-  /* Install triggered */
-  function triggerInstall() {
-    if (!deferredPrompt) {
-      /* iOS / unsupported — show instructions */
-      showInstallInstructions();
-      return;
-    }
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function (choice) {
-      if (choice.outcome === 'accepted') {
-        console.log('✅ App installed');
-        if (appBanner) appBanner.classList.remove('show');
-      } else {
-        console.log('❌ Install dismissed');
-      }
-      deferredPrompt = null;
-    });
-  }
-
-  /* iOS / fallback instructions */
-  function showInstallInstructions() {
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    const msg = isIOS
-      ? '📲 iPhone එකේ install කරන්න:\n\n1. Safari එකේ Share (⬆️) button ඔබන්න\n2. "Add to Home Screen" තෝරන්න\n3. "Add" ඔබන්න\n\nඑතකොට home screen එකේ App එකක් ලෙස පෙනේවි!'
-      : '📲 App එකක් ලෙස install කරන්න:\n\n• Chrome/Edge: ⋮ menu → "Install app" හෝ "Add to Home Screen"\n• Firefox: ☰ menu → "Install"\n\niOS: Safari → Share (⬆️) → "Add to Home Screen"';
-    alert(msg);
-  }
-
-  /* Button click */
-  if (installBtn) {
-    installBtn.addEventListener('click', triggerInstall);
-  }
-  if (appBannerBtn) {
-    appBannerBtn.addEventListener('click', triggerInstall);
-  }
-
-  /* Banner close */
-  if (appBannerClose) {
-    appBannerClose.addEventListener('click', function () {
-      appBanner.classList.remove('show');
-      sessionStorage.setItem('appBannerClosed', '1');
-    });
-  }
-
-  /* If already installed, hide install button */
-  window.addEventListener('appinstalled', function () {
-    console.log('🎉 App installed successfully');
-    if (installBtn) installBtn.style.display = 'none';
-    if (appBanner) appBanner.classList.remove('show');
-    deferredPrompt = null;
-  });
-
-  /* Standalone mode (already installed) — hide buttons */
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-    || window.navigator.standalone === true;
-
-  if (isStandalone) {
-    if (installBtn) installBtn.style.display = 'none';
-    if (appBanner) appBanner.classList.remove('show');
-  }
-})();
-</script>
-<script>
-/* ============================================================
-   📲 PWA INSTALL HANDLER — App එකක් ලෙස install
-   ============================================================ */
-(function () {
-  'use strict';
-
-  /* ---------- Service Worker register ---------- */
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js')
-        .then(function (reg) {
-          console.log('✅ Service Worker registered:', reg.scope);
-        })
-        .catch(function (err) {
-          console.warn('⚠️ Service Worker failed:', err);
-        });
-    });
-  }
-
-  /* ---------- Install prompt ---------- */
-  let deferredPrompt = null;
-  const installBtn = document.getElementById('installBtn');
-  const appBanner = document.getElementById('appBanner');
-  const appBannerBtn = document.getElementById('appBannerBtn');
-  const appBannerClose = document.getElementById('appBannerClose');
-
-  /* Catch the install event */
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-
-    if (installBtn) {
-      installBtn.style.display = 'inline-flex';
-      installBtn.classList.add('show');
-    }
-
-    /* Show banner after 4 seconds */
-    if (appBanner && !sessionStorage.getItem('appBannerClosed')) {
-      setTimeout(function () {
-        appBanner.classList.add('show');
-      }, 4000);
-    }
-  });
-
-  /* Install triggered */
-  function triggerInstall() {
-    if (!deferredPrompt) {
-      /* iOS / unsupported — show instructions */
-      showInstallInstructions();
-      return;
-    }
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function (choice) {
-      if (choice.outcome === 'accepted') {
-        console.log('✅ App installed');
-        if (appBanner) appBanner.classList.remove('show');
-      } else {
-        console.log('❌ Install dismissed');
-      }
-      deferredPrompt = null;
-    });
-  }
-
-  /* iOS / fallback instructions */
-  function showInstallInstructions() {
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    const msg = isIOS
-      ? '📲 iPhone එකේ install කරන්න:\n\n1. Safari එකේ Share (⬆️) button ඔබන්න\n2. "Add to Home Screen" තෝරන්න\n3. "Add" ඔබන්න\n\nඑතකොට home screen එකේ App එකක් ලෙස පෙනේවි!'
-      : '📲 App එකක් ලෙස install කරන්න:\n\n• Chrome/Edge: ⋮ menu → "Install app" හෝ "Add to Home Screen"\n• Firefox: ☰ menu → "Install"\n\niOS: Safari → Share (⬆️) → "Add to Home Screen"';
-    alert(msg);
-  }
-
-  /* Button click */
-  if (installBtn) {
-    installBtn.addEventListener('click', triggerInstall);
-  }
-  if (appBannerBtn) {
-    appBannerBtn.addEventListener('click', triggerInstall);
-  }
-
-  /* Banner close */
-  if (appBannerClose) {
-    appBannerClose.addEventListener('click', function () {
-      appBanner.classList.remove('show');
-      sessionStorage.setItem('appBannerClosed', '1');
-    });
-  }
-
-  /* If already installed, hide install button */
-  window.addEventListener('appinstalled', function () {
-    console.log('🎉 App installed successfully');
-    if (installBtn) installBtn.style.display = 'none';
-    if (appBanner) appBanner.classList.remove('show');
-    deferredPrompt = null;
-  });
-
-  /* Standalone mode (already installed) — hide buttons */
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-    || window.navigator.standalone === true;
-
-  if (isStandalone) {
-    if (installBtn) installBtn.style.display = 'none';
-    if (appBanner) appBanner.classList.remove('show');
-  }
-})();
-</script>
-<script>
-/* ============ ❄️ LIGHT SNOW / SPARKLE CANVAS (Heavy water drops fixed) ============ */
 (function(){
-  const canvas = document.getElementById('waterCanvas');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W, H;
-  const flakes = [];
-  const COUNT = 28; // වතුර බිංදු වැඩියි නිසා ඉතා අඩුවෙන් තියනවා
+  /* ---------- 1) Santa: වමේ සිට දකුණට + උඩට ---------- */
+  const sled = document.querySelector('#santaFly .sled');
+  if(sled){
+    const DUR = 16000;              /* තත්පර 16කින් එක වටයක් */
+    const t0 = performance.now();
 
-  function resize(){
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+    function frame(now){
+      const p = ((now - t0) % DUR) / DUR;      /* 0 → 1 */
+      const vw = window.innerWidth  || 1200;
+      const vh = window.innerHeight || 800;
+
+      /* වමෙන් එළියෙන් පටන් අරන් දකුණෙන් එළියට */
+      const x = -300 + p * (vw + 360);
+
+      /* ටිකෙන් ටික උඩට (16vh → 9vh) */
+      const baseY = vh * 0.16 - p * (vh * 0.07);
+
+      /* පියාඹන ගතිය */
+      const bob  = Math.sin(p * Math.PI * 2 * 20) * 8;
+      const tilt = -5 - Math.sin(p * Math.PI * 2 * 20) * 2.5;
+
+      sled.style.transform =
+        'translate3d(' + x.toFixed(1) + 'px,' +
+        (baseY + bob).toFixed(1) + 'px,0) rotate(' +
+        tilt.toFixed(2) + 'deg)';
+
+      let op = 1;
+      if(p < 0.05)      op = p / 0.05;
+      else if(p > 0.95) op = (1 - p) / 0.05;
+      sled.style.opacity = op.toFixed(3);
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
-  window.addEventListener('resize', resize);
-  resize();
 
-  for(let i=0; i<COUNT; i++){
-    flakes.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2 + 1,
-      speedY: Math.random() * 0.6 + 0.3,
-      drift: (Math.random() - 0.5) * 0.5,
-      alpha: Math.random() * 0.5 + 0.3,
-      star: Math.random() > 0.75
-    });
-  }
+  /* ---------- 2) වතුර බිංදු → රතු / කොළ / නිල් / කහ ---------- */
+  const oldC = document.getElementById('waterCanvas');
+  if(oldC){
+    const fresh = oldC.cloneNode(false);
+    oldC.parentNode.replaceChild(fresh, oldC);
 
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    for(const f of flakes){
-      f.y += f.speedY;
-      f.x += f.drift;
-      if(f.y > H + 5){ f.y = -5; f.x = Math.random() * W; }
-      if(f.x < -5) f.x = W + 5;
-      if(f.x > W + 5) f.x = -5;
+    const ctx = fresh.getContext('2d');
+    let W = 0, H = 0;
+    function resize(){
+      W = fresh.width  = window.innerWidth;
+      H = fresh.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
 
-      ctx.save();
-      ctx.globalAlpha = f.alpha;
-      ctx.fillStyle = '#ffffff';
-      if(f.star){
-        ctx.shadowColor = '#ffd166';
-        ctx.shadowBlur = 8;
+    const COLORS = ['#ff4d6d','#ffd166','#4cd964','#4da6ff','#ff8fc8','#c9a3ef'];
+    const COUNT  = 42;
+    const drops  = [];
+
+    for(let i = 0; i < COUNT; i++){
+      drops.push({
+        x:  Math.random() * W,
+        y:  Math.random() * H,
+        r:  1.2 + Math.random() * 2.2,
+        vy: 0.5 + Math.random() * 1.1,
+        vx: (Math.random() - 0.5) * 0.7,
+        c:  COLORS[(Math.random() * COLORS.length) | 0],
+        a:  0.40 + Math.random() * 0.45,
+        tw: Math.random() * 6.28
+      });
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for(let j = 0; j < drops.length; j++){
+        const d = drops[j];
+        d.y += d.vy;
+        d.x += d.vx;
+        d.tw += 0.06;
+
+        if(d.y > H + 10){ d.y = -10; d.x = Math.random() * W; }
+        if(d.x < -10) d.x = W + 10;
+        if(d.x > W + 10) d.x = -10;
+
+        ctx.save();
+        ctx.globalAlpha = d.a * (0.6 + 0.4 * Math.sin(d.tw));
+        ctx.fillStyle   = d.c;
+        ctx.shadowColor = d.c;
+        ctx.shadowBlur  = 9;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 0.9, 0, Math.PI * 2);
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
-      }else{
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.restore();
       }
-      ctx.restore();
+      requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
   }
-  draw();
 })();
 </script>
 </body>
