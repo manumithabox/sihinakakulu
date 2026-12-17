@@ -754,8 +754,8 @@ html[data-season="vesak"]{--accent:#6a1b9a;--accent-2:#00838f;--head1:#4a148c;--
       <div class="chips" id="birthdayFilters" role="group" aria-label="Birthday filter">
         <button class="chip active" type="button" data-bfilter="upcoming">📅 ඉදිරි උපන්දින</button>
         <button class="chip" type="button" data-bfilter="today">🎉 අද</button>
-        <button class="chip" type="button" data-bfilter="all">👥 සියල්ල</button>
       </div>
+      <input type="search" id="bdaySearch" data-i18n-placeholder="bday.search" placeholder="🔍 නම ගහලා උපන්දිනය බලන්න…" aria-label="Search birthdays">
     </div>
     <div class="birthday-grid" id="birthdayGrid"></div>
   </section>
@@ -775,7 +775,7 @@ html[data-season="vesak"]{--accent:#6a1b9a;--accent-2:#00838f;--head1:#4a148c;--
     <div class="card reveal">
       <p><strong data-i18n="about.name.lbl">සමාජයේ නම:</strong> <span data-i18n="brand">සිහින කැකුළු ළමා සමාජය</span></p>
       <p><strong data-i18n="about.date.lbl">ආරම්භ කළ දිනය:</strong> <span id="foundedDate"></span></p>
-      <p><strong data-i18n="about.village.lbl">ගම:</strong> <span data-i18n="village">තිරිවානකැටිය</span></p>
+      <p><strong data-i18n="about.village.lbl">ගම:</strong> <span data-i18n="village">තිරිවනකැටිය</span></p>
       <p><strong data-i18n="about.author.lbl">වෙබ් අඩවිය සකස් කරන්නේ:</strong> Thenuja Manumitha</p>
       <hr style="border:0;border-top:1px dashed var(--border);margin:12px 0">
       <p><strong data-i18n="about.note.lbl">විශේෂ සටහන:</strong> <span data-i18n="about.note.text">වල්ලවිට ප්‍රාදේශීය ළමා දින උත්සවයට අපගේ සමාජයේ දරුවන් විසින් නැටුම් අංගයක් ඉදිරිපත් කරන ලදී.</span></p>
@@ -961,7 +961,7 @@ function normalizePhone(p){
 }
 
 const COMMITTEE = [
-  { key: "president",    name_si: "සෙනුදි සොහංසා",           name_en: "Senudi Sohansa",            icon: "👑", phone: "" },
+  { key: "president",    name_si: "සෙනුදි සොහන්සා",           name_en: "Senudi Sohansa",            icon: "👑", phone: "" },
   { key: "secretary",    name_si: "එසදි දුලන්සා",             name_en: "Esadi Dulansa",             icon: "📝", phone: "" },
   { key: "treasurer",    name_si: "ඔසදි සෙසත්මි නෙතුමිලා",    name_en: "Osadi Sesathmi Nethumila",  icon: "💰", phone: "" },
   { key: "community",    name_si: "නදිකා කුමාරි මිස්",         name_en: "Nadika Kumari (Miss)",      icon: "🤝", phone: "+94782391166" },
@@ -975,7 +975,7 @@ const COMMITTEE = [
 
 const ROLES = {
   president:    { si: "සභාපති",                     en: "President" },
-  secretary:    { si: "ලේඛකම්",                     en: "Secretary" },
+  secretary:    { si: "ලේඛම්",                     en: "Secretary" },
   treasurer:    { si: "භාණ්ඩාගාරික",                 en: "Treasurer" },
   community:    { si: "ප්‍රජා සංවර්ධන නිලධාරි",        en: "Community Development Officer" },
   child_rights: { si: "ළමා හිමිකම් ප්‍රවර්ධන නිලධාරි", en: "Child Rights Promotion Officer" },
@@ -1033,7 +1033,6 @@ const BIRTHDAYS = [
   { name: "A. Poojan Mathisha", date: "2019-02-22" },
   { name: "Bagya Sadahim", date: "2008-04-18" },
   { name: "K.K. Kaviru Methunila", date: "2017-07-25" }
-{ name: "මනිශා දිනිති සමාදි ", date: "2012-11-22" }
 ];
 
 const FOUNDED_DATE = "2026-09-04";
@@ -1445,6 +1444,16 @@ function initLightbox(){
    🎂 BIRTHDAYS
    ============================================================ */
 let bdayFilter = 'upcoming';
+const BDAY_SOON_DAYS = 30; /* දවස් මෙච්චරක් ඇතුළත එන උපන්දින විතරක් පෙන්නනවා */
+
+/* නමක කොටසක මුල් අකුරු 3ක්වත් ගැහුවම විතරයි match වෙන්නේ */
+function nameMatches(name, query){
+  const words = (s) => s.toLowerCase().split(/[^\p{L}\p{M}]+/u).filter(w => w.length > 1);
+  const q = words(query);
+  if(!q.length || q.join('').length < 3) return false;
+  const n = words(name);
+  return q.every(x => n.some(w => w.startsWith(x)));
+}
 
 function parseDate(s){
   const [y,m,d] = s.split('-').map(Number);
@@ -1496,20 +1505,19 @@ function renderBirthdays(){
     }
   }
 
+  const bq = (document.getElementById('bdaySearch')?.value || '').trim();
   let rows = BIRTHDAYS.slice();
-  if(bdayFilter === 'today'){
-    rows = rows.filter(b => daysUntil(b.date) === 0);
-  } else if(bdayFilter === 'upcoming'){
-    rows.sort((a,b) => daysUntil(a.date) - daysUntil(b.date));
+  if(bq){
+    rows = rows.filter(b => nameMatches(b.name, bq));
+  } else if(bdayFilter === 'today'){
+    rows = today.slice();
   } else {
-    rows.sort((a,b) => {
-      const A = parseDate(a.date), B = parseDate(b.date);
-      return (A.m - B.m) || (A.d - B.d);
-    });
+    rows = rows.filter(b => daysUntil(b.date) <= BDAY_SOON_DAYS);
   }
+  rows.sort((a,b) => daysUntil(a.date) - daysUntil(b.date));
 
   if(!rows.length){
-    grid.innerHTML = `<div class="bday-empty">${T('birthday.none_today')}</div>`;
+    grid.innerHTML = `<div class="bday-empty">${T(bq ? 'id.empty' : bdayFilter === 'today' ? 'birthday.none_today' : 'bday.none_soon')}</div>`;
     return;
   }
 
@@ -1535,6 +1543,7 @@ function renderBirthdays(){
 }
 
 function initBirthdayFilters(){
+  document.getElementById('bdaySearch')?.addEventListener('input', renderBirthdays);
   $$('#birthdayFilters .chip').forEach(btn => {
     btn.addEventListener('click', () => {
       $$('#birthdayFilters .chip').forEach(b => b.classList.remove('active'));
@@ -3475,12 +3484,14 @@ return M.index;
    ============================================================ */
 (function(){
   Object.assign(I18N.si, {
+    'bday.search':'🔍 නම ගහලා උපන්දිනය බලන්න…', 'bday.none_soon':'ළඟදි උපන්දින නැත — නම ගහලා බලන්න.', 'id.hint':'🔒 හැඳුනුම්පත බලන්න නම ගහන්න (අකුරු 3ක්වත්).',
     'nav.idcards':'🪪 හැඳුනුම්පත්', 'id.title':'ළමා හැඳුනුම්පත්',
     'id.notice':'නම සොයලා තමන්ගේ හැඳුනුම්පත Print කරගන්න. QR code එක scan කළාම විස්තර පෙනෙනවා.',
     'id.search':'🔍 නම හෝ අංකය සොයන්න…', 'id.printAll':'පෙනෙන සියල්ල Print කරන්න',
     'id.print':'🖨️ Print කරන්න', 'id.no':'අංකය', 'id.dob':'උපන් දිනය', 'id.cards':'කාඩ්පත්', 'id.empty':'ගැළපෙන නමක් නොමැත.'
   });
   Object.assign(I18N.en, {
+    'bday.search':'🔍 Type a name to see the birthday…', 'bday.none_soon':'No birthdays soon — search by name.', 'id.hint':'🔒 Type a name (at least 3 letters) to see the ID card.',
     'nav.idcards':'🪪 ID Cards', 'id.title':"Children's ID Cards",
     'id.notice':'Search for a name and print the ID card. Scan the QR code to see the details.',
     'id.search':'🔍 Search name or ID…', 'id.printAll':'Print all shown',
@@ -3558,15 +3569,15 @@ return M.index;
   function visible(){
     const q = search.value.trim().toLowerCase();
     return BIRTHDAYS.map((b, i) => [b, i])
-      .filter(([b, i]) => !q || (b.name + ' ' + idOf(i)).toLowerCase().includes(q));
+      .filter(([b, i]) => nameMatches(b.name, q) || idOf(i).toLowerCase() === q);
   }
   function render(){
     const rows = visible();
-    document.getElementById('idCount').textContent = rows.length + ' ' + T('id.cards');
+    document.getElementById('idCount').textContent = rows.length ? rows.length + ' ' + T('id.cards') : '';
     document.getElementById('idPrintAll').disabled = !rows.length;
     grid.innerHTML = rows.length
       ? rows.map(([b, i]) => card(b, i)).join('')
-      : `<div class="bday-empty">${T('id.empty')}</div>`;
+      : `<div class="bday-empty">${T(search.value.trim().length < 3 ? 'id.hint' : 'id.empty')}</div>`;
   }
 
   let area = null;
