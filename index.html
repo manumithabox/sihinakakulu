@@ -543,6 +543,7 @@ footer small{opacity:.65;display:block;margin-top:8px}
   z-index:9990;
   overflow:hidden;
 }
+html:not([data-season="christmas"]) #santaFly{display:none !important}
 #santaFly .sled{
   position:absolute;
   top:0;left:0;
@@ -966,20 +967,22 @@ const COMMITTEE = [
   { key: "treasurer",    name_si: "ඔසදි සෙසත්මි නෙතුමිලා",    name_en: "Osadi Sesathmi Nethumila",  icon: "💰", phone: "" },
   { key: "community",    name_si: "නදිකා කුමාරි මිස්",         name_en: "Nadika Kumari (Miss)",      icon: "🤝", phone: "+94782391166" },
   { key: "child_rights", name_si: "රංජනි මිස්",               name_en: "Ranjani (Miss)",            icon: "🛡️", phone: "+94711133607" },
-  { key: "",      name_si: "චම්පිකා නැන්දා",           name_en: "Champika Aunty",            icon: "🌟", phone: "0710110161" },
   { key: "advisor",      name_si: "ඉනෝෂා නැන්දා",             name_en: "Inosha Aunty",              icon: "🌟", phone: "0783635099" },
   { key: "advisor",      name_si: "කලණි අක්කා",              name_en: "Kalani Akka",               icon: "🌟", phone: "0787844838" },
-  { key: "",      name_si: "හසිත නැන්දා",              name_en: "Hasitha Aunty",             icon: "🌟", phone: "0778807473" },
-  { key: "",      name_si: "නිරෝෂා නැන්දා",            name_en: "Nirosha Aunty",             icon: "🌟", phone: "+94712882498" }
+  { key: "helper",       name_si: "චම්පිකා නැන්දා",           name_en: "Champika Aunty",            icon: "🌟", phone: "0710110161" },
+  { key: "helper",       name_si: "නිරෝෂා නැන්දා",            name_en: "Nirosha Aunty",             icon: "🌟", phone: "+94712882498" },
+  { key: "helper",       name_si: "ප්‍රජා ශක්ති කමිටුවේ සභාපති", name_en: "Community Power Committee Chairperson", icon: "🌟", phone: "" },
+  { key: "helper",       name_si: "හසිත නැන්දා",              name_en: "Hasitha Aunty",             icon: "🌟", phone: "0778807473" }
 ];
 
 const ROLES = {
   president:    { si: "සභාපති",                     en: "President" },
-  secretary:    { si: "ලේඛම්",                     en: "Secretary" },
+  secretary:    { si: "ලෙකම්",                       en: "Secretary" },
   treasurer:    { si: "භාණ්ඩාගාරික",                 en: "Treasurer" },
   community:    { si: "ප්‍රජා සංවර්ධන නිලධාරි",        en: "Community Development Officer" },
   child_rights: { si: "ළමා හිමිකම් ප්‍රවර්ධන නිලධාරි", en: "Child Rights Promotion Officer" },
-  advisor:      { si: "අනුශාසක",                     en: "Advisor" }
+  advisor:      { si: "අනුශාසක",                     en: "Advisor" },
+  helper:       { si: "සහයක",                       en: "Helper" }
 };
 
 const REPORTS = [
@@ -1034,6 +1037,20 @@ const BIRTHDAYS = [
   { name: "Bagya Sadahim", date: "2008-04-18" },
   { name: "K.K. Kaviru Methunila", date: "2017-07-25" }
 ];
+
+
+const SI_NAMES = {
+ "Esandi Dulansa":"එසන්දි දුලන්සා","Senadi Lasansa":"සෙනඳි ලසන්සා","Thenuja Manumitha":"තෙනුජ මනුමිත","Yanuddaya Bosathmi":"යනුද්දය බෝසත්මි",
+ "Venuki Sehansa":"වෙනුකි සෙහන්සා","Sadapini Vihara Hasarali":"සදපිනි විහාර හසරලි","Thasmi Dehansa Nethsarani":"තස්මි දෙහන්සා නෙත්සරණි",
+ "Pawani Rashmika":"පවනි රශ්මිකා","A. Nushan Shenuka Senehas":"නුශාන් ශෙනුක සෙනෙහස්","H.H. Mayumi Lihansa":"මයුමි ලිහන්සා",
+ "H.H. Osandi Sesathmi Nethumila":"ඔසන්දි සෙසත්මි නෙතුමිලා","G.P. Yasindu Hasaral Manupriya":"යසිඳු හසරල් මනුප්‍රිය",
+ "D.R.W. Senudi Sohansa":"සෙනුදි සොහන්සා","G.P. Induwara Daham Supeshala":"ඉඳුවර දහම් සුපේශල","W.T. Sasindu Nethmal":"සසිඳු නෙත්මල්",
+ "A. Nithuni Amaya":"නිතුනි අමායා","A. Manuja Nathsara":"මනුජ නත්සර","S.A. Nilmal Chinthaka":"නිල්මල් චින්තක","K. Dilini":"දිලිනි",
+ "H.H. Lasandi Bhagyaa":"ලසන්දි භාග්‍යා","H.H. Mihisara Bhagya":"මිහිසර භාග්‍යා","H.H. Sasmitha Gagul Mihisara":"සස්මිත ගගුල් මිහිසර",
+ "H.H. Sasmika Induwara":"සස්මික ඉඳුවර","H.H. Sasandi Hansana":"සසන්දි හංසනා","I.D. Shenulka Ashinshan":"ශෙනුල්ක අශින්ශන්",
+ "K.K. Benusha Denuwan":"බෙනුෂ දෙනුවන්","K.K. Janulya":"ජනුල්යා","A. Yasan Mihiranga":"යශාන් මිහිරංග","A. Poojan Mathisha":"පූජාන් මතිෂ",
+ "Bagya Sadahim":"භාග්‍ය සදහිම්","K.K. Kaviru Methunila":"කවිරු මෙතුනිල"
+};
 
 const FOUNDED_DATE = "2026-09-04";
 
@@ -1448,10 +1465,10 @@ const BDAY_SOON_DAYS = 30; /* දවස් මෙච්චරක් ඇතුළ
 
 /* නමක කොටසක මුල් අකුරු 3ක්වත් ගැහුවම විතරයි match වෙන්නේ */
 function nameMatches(name, query){
-  const words = (s) => s.toLowerCase().split(/[^\p{L}\p{M}]+/u).filter(w => w.length > 1);
+  const words = (s) => s.replace(/[\u200c\u200d]/g,'').toLowerCase().split(/[^\p{L}\p{M}]+/u).filter(w => w.length > 1);
   const q = words(query);
   if(!q.length || q.join('').length < 3) return false;
-  const n = words(name);
+  const n = words(name + ' ' + (SI_NAMES[name] || ''));
   return q.every(x => n.some(w => w.startsWith(x)));
 }
 
@@ -3484,7 +3501,7 @@ return M.index;
    ============================================================ */
 (function(){
   Object.assign(I18N.si, {
-    'bday.search':'🔍 නම ගහලා උපන්දිනය බලන්න…', 'bday.none_soon':'ළඟදි උපන්දින නැත — නම ගහලා බලන්න.', 'id.hint':'🔒 හැඳුනුම්පත බලන්න නම ගහන්න (අකුරු 3ක්වත්).',
+    'bday.search':'🔍 නම ගහලා උපන්දිනය බලන්න…', 'bday.none_soon':'ළඟදි උපන්දින නැත — නම ගහලා බලන්න.', 'id.hint':'🔒 හැඳුනුම්පත බලන්න නම ගහන්න (සිංහලෙන් හෝ English වලින්, අකුරු 3ක්වත්).',
     'nav.idcards':'🪪 හැඳුනුම්පත්', 'id.title':'ළමා හැඳුනුම්පත්',
     'id.notice':'නම සොයලා තමන්ගේ හැඳුනුම්පත Print කරගන්න. QR code එක scan කළාම විස්තර පෙනෙනවා.',
     'id.search':'🔍 නම හෝ අංකය සොයන්න…', 'id.printAll':'පෙනෙන සියල්ල Print කරන්න',
