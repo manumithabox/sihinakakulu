@@ -673,6 +673,7 @@ html[data-season="vesak"]{--accent:#6a1b9a;--accent-2:#00838f;--head1:#4a148c;--
     <div class="nav-actions">
       <button class="icon-btn" id="notifBtn" type="button" aria-label="Enable notifications" title="Notifications">🔔</button>
       <button class="icon-btn" id="installBtn" type="button" aria-label="Install App" title="Install as App">📲</button>
+      <button class="icon-btn" id="loginNavBtn" type="button" aria-label="Login" title="Login">🔑</button>
       <div class="season-wrap" id="seasonWrap">
         <button class="icon-btn" id="seasonBtn" type="button" aria-label="Seasonal theme" aria-haspopup="true" aria-expanded="false" aria-controls="seasonMenu" title="Seasonal theme">🎄</button>
         <div class="season-menu" id="seasonMenu" hidden></div>
@@ -774,6 +775,7 @@ html[data-season="vesak"]{--accent:#6a1b9a;--accent-2:#00838f;--head1:#4a148c;--
         <button class="chip" type="button" data-bfilter="today">🎉 අද</button>
         <button class="chip" type="button" data-bfilter="all">👥 සියල්ල</button>
       </div>
+      <button class="chip" type="button" id="loginBtn">🔑 <span id="loginLbl">Login</span></button>
       <input type="search" id="bdaySearch" data-i18n-placeholder="bday.search" placeholder="🔍 නම ගහලා උපන්දිනය බලන්න…" aria-label="Search birthdays">
     </div>
     <div class="birthday-grid" id="birthdayGrid"></div>
@@ -1025,7 +1027,6 @@ const GALLERY = [
 
 const BIRTHDAYS = [
   { name: "Esandi Dulansa", date: "2012-09-07" },
-	  { name: "Esandi Dulansa", date: "2012-12-18" },
   { name: "Senadi Lasansa", date: "2017-01-04" },
   { name: "Thenuja Manumitha", date: "2015-01-16" },
   { name: "Yanuddaya Bosathmi", date: "2020-07-03" },
@@ -1521,7 +1522,7 @@ function renderBirthdays(){
   /* today banner */
   if(wrap){
     if(today.length){
-      const names = today.map(b => `<span class="tbb-name">🎉 ${b.name}</span>`).join('');
+      const names = today.map(b => `<span class="tbb-name" data-wish="${b.name}" role="button" tabindex="0" style="cursor:pointer">🎉 ${b.name} 🎁</span>`).join('');
       const confetti = Array.from({length: 26}).map(() => {
         const left = Math.random() * 100;
         const dur = 3 + Math.random() * 3;
@@ -1575,6 +1576,7 @@ function renderBirthdays(){
       <div class="bday-name">${b.name}</div>
       <div class="bday-date">${d} ${MONTHS[l][m - 1]}</div>
       <div class="bday-when">${when}</div>
+      ${diff === 0 ? `<button class="btn small wish-btn" type="button" data-wish="${b.name}">🎁 ${T('wish.btn')}</button>` : ''}
     </div>`;
   }).join('');
 }
@@ -3589,6 +3591,8 @@ return M.index;
     "H.H. Osandi Sesathmi Nethumila": "Treasurer",
     "Thenuja Manumitha": "Website Creator"
   };
+
+  window.SKPhone = (n) => CHILD_PHONES[n] || CONTACT.phone;
 
   function card(b, i){
     const l = curLang(), t = parseDate(b.date), id = idOf(i);
@@ -13859,6 +13863,96 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
   }
   document.getElementById('bdayPopClose').addEventListener('click', () => { pop.classList.remove('show'); store.set('sk_bday_pop', todayKey()); });
   setTimeout(run, 600);
+})();
+</script>
+<div class="scan-modal" id="loginModal" role="dialog" aria-modal="true" aria-label="Login">
+  <div class="scan-card">
+    <h3><span>🔑 <span data-i18n="login.title">Login වෙන්න</span></span><button class="btn ghost small" id="loginClose" type="button">✕</button></h3>
+    <p class="scan-msg" style="margin:0 0 10px;text-align:left" data-i18n="login.help">ඔයාගේ ID අංකය සහ ඔයාට දීලා තියෙන code එක ගහන්න.</p>
+    <form id="loginForm" autocomplete="off" style="display:grid;gap:8px">
+      <input id="loginId" class="login-in" placeholder="ID (SK-2026-003)" inputmode="text" autocapitalize="characters" required>
+      <input id="loginCode" class="login-in" placeholder="Code" type="password" autocapitalize="characters" required>
+      <button class="btn" type="submit" data-i18n="login.go">Login</button>
+    </form>
+    <p class="scan-msg" id="loginMsg" role="alert"></p>
+  </div>
+</div>
+<style>.login-in{font:inherit;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:var(--paper);color:var(--ink);text-transform:uppercase}.wish-btn{margin-top:8px;position:relative;z-index:3}</style>
+<script>
+/* ============================================================
+   🔑 LOGIN (ID + code)  →  🎁 උපන්දින සුබ පැතුම් (WhatsApp)
+   Codes තියෙන්නේ hash විදියට. code ලැයිස්තුව: ID-login-codes.txt
+   ============================================================ */
+(function(){
+  const HASHES = ["8352834f61b74b6b084ee35ccbfcf480c8317c94c383dc957f10b3189a6b463f", "d69f7acf8ba375062fefe3c86794fb806ccfbd019dda9b5065fe26fb4a7ca3ff", "35810d52df01224a3248d9b8778910d075b81786a30cd456c0123440c95e1248", "0cbfa228567e61da3491891b0a7b102712873fe68059c81504cd49d92719f939", "47bf2cfd0617c824fb57a7bd7d582f735df83e683c87255e0e288a451064377c", "d4596cd174020aac82363499a3e79ac1d5f2464b8222ea9cfc7a7d85040f9f1d", "fcdb08e7c372d8b687eb97f0c1327dea9f073b24f1de33563e81c86dd0c7ab62", "c38aa4d17f86f5f21dcc148c0b3385004118fdbeb88f27141c21d6e2ed2c6399", "d296cd72fac44e5c59a9a0ca880f8b9576908800f99e80ed16287642e19ee2f8", "c18e41feca9270ff6a1e329df30cf6d09af3ed3b14f81b6012d760d9be8440eb", "fbc8a5cf01e493ec370ea703fb47d6d45ebbf85e111666990f17f7c8dc4354c1", "de8635899c18abacb19076a4809c5f13f998e0441fcca9a9f99e952fdeec8293", "d80537a7fb3c1ddb94c77f51b38aca421ba28e92f55f1b86b38af76e034061e1", "2c30b6273cdca509f4cdd6eee4993d20887f5f62f212244e3326aef51d43f157", "562499be7c104afe19d18ba6e75dfe3a58894ba7b8e567b8657d108b13f218e3", "1da13bce74283d9e26489515b653c0e27631417357637936b0ebc841e72c0bd2", "08c47c64e7655a39555624019c1e4f93412b227cd371be3afb942d29e64a2660", "c0b57929985e30bbe111378988b6944e931927d9172752b037fcf37363304dbb", "84a4486b8ca98bdc789d2cf01dce6ef1c77d413160a253300eb71974e7b9f1bd", "3f1107f93a56f0115c759c84a8c7b23a24b75873d7080ebc94d16648ba6136ca", "cf98cc8366ac5f67b6792fc846373a8153fe385786fac488bf42c7ff34c4cb4b", "0e97f4a7c5560323d6d7cc72c78ed4f95292c62365482ef6b812f3abdb371238", "fb921cb62d2dcd4d3ee734a4d4c825663ba938ae76dd0592cb96893f1e0fab7c", "a61ada19bef6ebe8eda269fa12652243fd575da3aa561e1cbaae2ce3aff54e0d", "9e9016de50f400955824d4d8a882b694f1bcb03b260eed69c889af2203dcec4b", "529cd7ca27e9c8caa1d300f5cf68eba14bb4139dadcccfbd86b77f74410ea540", "03c47ed80da6503c48a32ce9f3baa67b7e8291f48c81e538945814c8bdab1713", "1afc7e2d9779f3e5d10a4913da60601f65303080c96965d8a52bcdaf105cc23a", "011ecdea59ef5f1740e8e6eeeddffd2e8b5190b1ea4e246a926fdabe7dce02de", "b7d73d2a79fbd877a945f5fa6e9226f9dedcb9d7a695cffc7f72854f7db2c474", "262a7d71e4b98dbfee02449f34097928d36e35574e8a3813b9b4b2cd274bc034"];
+  Object.assign(I18N.si, {'login.title':'Login වෙන්න','login.help':'ඔයාගේ ID අංකය සහ ඔයාට දීලා තියෙන code එක ගහන්න.','login.go':'Login','login.bad':'ID එක හෝ code එක වැරදියි.','login.wait':'වැඩිපුර වැරදුණා. තත්පර 30කින් නැවත උත්සාහ කරන්න.','login.hi':'👋','wish.btn':'Wish කරන්න','wish.need':'සුබ පැතුමක් දාන්න කලින් Login වෙන්න 🔑','login.out':'Logout වුණා'});
+  Object.assign(I18N.en, {'login.title':'Log in','login.help':'Enter your ID number and the code given to you.','login.go':'Log in','login.bad':'Wrong ID or code.','login.wait':'Too many tries. Try again in 30 seconds.','login.hi':'👋','wish.btn':'Send wish','wish.need':'Log in first to send a wish 🔑','login.out':'Logged out'});
+
+  function sha256(str){
+    const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    const b=Array.from(new TextEncoder().encode(str)), l=b.length*8;
+    b.push(0x80); while(b.length%64!==56) b.push(0);
+    for(let i=7;i>=0;i--) b.push(i>=4?0:(l>>>(i*8))&255);
+    let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const r=(x,n)=>(x>>>n)|(x<<(32-n));
+    for(let o=0;o<b.length;o+=64){
+      const w=new Array(64);
+      for(let i=0;i<16;i++) w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+      for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+      let [a,c,d,e,f,g,hh,j]=h;
+      for(let i=0;i<64;i++){
+        const S1=r(f,6)^r(f,11)^r(f,25),ch=(f&g)^(~f&hh),t1=(j+S1+ch+K[i]+w[i])|0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&c)^(a&d)^(c&d),t2=(S0+mj)|0;
+        j=hh;hh=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;
+      }
+      h=[(h[0]+a)|0,(h[1]+c)|0,(h[2]+d)|0,(h[3]+e)|0,(h[4]+f)|0,(h[5]+g)|0,(h[6]+hh)|0,(h[7]+j)|0];
+    }
+    return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+  }
+  window.SKsha256 = sha256;
+
+  const get = () => { try{ const v = localStorage.getItem('sk_login'); return v === null ? -1 : Number(v); }catch(e){ return -1; } };
+  const put = (v) => { try{ v < 0 ? localStorage.removeItem('sk_login') : localStorage.setItem('sk_login', String(v)); }catch(e){} };
+  let me = get(); if(!(me >= 0 && me < HASHES.length)) me = -1;
+  let pending = null, fails = 0, lockUntil = 0;
+
+  const modal = document.getElementById('loginModal'), msg = document.getElementById('loginMsg');
+  const btn = document.getElementById('loginBtn'), lbl = document.getElementById('loginLbl');
+  function label(){ const nb = document.getElementById('loginNavBtn'); if(nb) nb.textContent = me >= 0 ? '👋' : '🔑'; lbl.textContent = me >= 0 ? T('login.hi') + ' ' + BIRTHDAYS[me].name.split(' ').slice(-2, -1)[0] + ' ✕' : 'Login'; }
+  function openM(){ msg.textContent = ''; modal.classList.add('show'); setTimeout(() => document.getElementById('loginId').focus(), 50); }
+  function closeM(){ modal.classList.remove('show'); }
+
+  function sendWish(name){
+    const from = BIRTHDAYS[me].name;
+    const text = '🎂 ' + name + ', සුබ උපන්දිනයක් වේවා! 🎉🌸\n— ' + from + ', සිහින කැකුළු ළමා සමාජය';
+    window.open('https://wa.me/' + normalizePhone(SKPhone(name)).replace('+', '') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
+  function wish(name){
+    if(me < 0){ pending = name; showToast(T('wish.need')); openM(); return; }
+    sendWish(name);
+  }
+  document.addEventListener('click', (e) => { const w = e.target.closest('[data-wish]'); if(w) wish(w.dataset.wish); });
+  document.addEventListener('keydown', (e) => { if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.tbb-name[data-wish]')){ e.preventDefault(); wish(e.target.dataset.wish); } });
+
+  document.getElementById('loginNavBtn').addEventListener('click', () => btn.click());
+  btn.addEventListener('click', () => { if(me >= 0){ me = -1; put(-1); label(); showToast(T('login.out')); } else openM(); });
+  document.getElementById('loginClose').addEventListener('click', closeM);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeM(); });
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(Date.now() < lockUntil){ msg.textContent = T('login.wait'); return; }
+    let id = document.getElementById('loginId').value.trim().toUpperCase().replace(/\s+/g, '');
+    const code = document.getElementById('loginCode').value.trim().toUpperCase();
+    const n = /^\d{1,3}$/.test(id) ? Number(id) : (/^SK-\d{4}-(\d{3})$/.exec(id) || [])[1] * 1;
+    const idx = n - 1;
+    const ok = idx >= 0 && idx < HASHES.length && sha256('SK-2026-' + String(n).padStart(3, '0') + ':' + code) === HASHES[idx];
+    if(!ok){ if(++fails >= 5){ lockUntil = Date.now() + 30000; fails = 0; msg.textContent = T('login.wait'); } else msg.textContent = T('login.bad'); return; }
+    fails = 0; me = idx; put(me); label(); closeM(); e.target.reset();
+    showToast('✅ ' + BIRTHDAYS[me].name);
+    if(pending){ const n2 = pending; pending = null; sendWish(n2); }
+  });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeM(); });
+  const baseRA = renderAll; renderAll = function(){ baseRA(); label(); };
+  label();
 })();
 </script>
 </body>

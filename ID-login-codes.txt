@@ -1,0 +1,34 @@
+සිහින කැකුළු - Login codes (රහසිගතව තියාගන්න, එක එක ළමයාට/දෙමාපියන්ට පමණක් දෙන්න)
+Login: ID අංකය (උදා: SK-2026-003 හෝ 3) + code
+
+SK-2026-001	SX2SX3	Esandi Dulansa
+SK-2026-002	FP5MAN	Senadi Lasansa
+SK-2026-003	D4U4J7	Thenuja Manumitha
+SK-2026-004	Q3NZRW	Yanuddaya Bosathmi
+SK-2026-005	ZNM4WN	Venuki Sehansa
+SK-2026-006	6EMWMN	Sadapini Vihara Hasarali
+SK-2026-007	S89ZYY	Thasmi Dehansa Nethsarani
+SK-2026-008	2EVNSZ	Pawani Rashmika
+SK-2026-009	GWAD8J	A. Nushan Shenuka Senehas
+SK-2026-010	QT89GH	H.H. Mayumi Lihansa
+SK-2026-011	N95B85	H.H. Osandi Sesathmi Nethumila
+SK-2026-012	4EH7HJ	G.P. Yasindu Hasaral Manupriya
+SK-2026-013	GXD2TY	D.R.W. Senudi Sohansa
+SK-2026-014	QWG6EN	G.P. Induwara Daham Supeshala
+SK-2026-015	V87ECD	W.T. Sasindu Nethmal
+SK-2026-016	E259CF	A. Nithuni Amaya
+SK-2026-017	3WFPFC	A. Manuja Nathsara
+SK-2026-018	UAMVGM	S.A. Nilmal Chinthaka
+SK-2026-019	TSQ7A2	K. Dilini
+SK-2026-020	BGWE3N	H.H. Lasandi Bhagyaa
+SK-2026-021	MUXUBE	H.H. Mihisara Bhagya
+SK-2026-022	VTKP9T	H.H. Sasmitha Gagul Mihisara
+SK-2026-023	HXH4MQ	H.H. Sasmika Induwara
+SK-2026-024	DKHEUP	H.H. Sasandi Hansana
+SK-2026-025	Y5YBK5	I.D. Shenulka Ashinshan
+SK-2026-026	CHQAKG	K.K. Benusha Denuwan
+SK-2026-027	4NJJWX	K.K. Janulya
+SK-2026-028	CPFKQH	A. Yasan Mihiranga
+SK-2026-029	B5P5UM	A. Poojan Mathisha
+SK-2026-030	66292E	Bagya Sadahim
+SK-2026-031	YEP7JM	K.K. Kaviru Methunila
